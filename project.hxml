@@ -1,0 +1,6 @@
+--class-path vulkan
+--library hxcpp
+--main vulkan.Main
+--verbose
+--debug
+--cpp bin/cpp

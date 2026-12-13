@@ -1,0 +1,29 @@
+<xml>
+    <echo value="================================" />
+    <echo value="Starting to compile Total_VULKAN" />
+    <echo value="================================" />
+
+    <echo value="Vulkan path: ${VULKAN_SDK}" />
+    <echo value="                       " />
+
+    <compiler id="cpp" replace="false">
+        <flag value="-I${VULKAN_SDK}/Include/" />
+    </compiler>
+
+    <files dir="${VULKAN_SDK}/Include/" id="src" tag="c">
+        <compilerflag value="/TC" />
+
+        <file name="vulkan/vulkan_core.h" />
+        <file name="vulkan/vulkan.h" />
+        <file name="Volk/volk.h" />
+        <file name="Volk/volk.c" />
+    </files>
+
+    <target id='windows' tool="exe" outdir="export">
+        <files id="src" />
+    </target>
+
+    <linker id="exe" replace="true">
+        <fromfile value="all_objs" />
+    </linker>
+</xml>
