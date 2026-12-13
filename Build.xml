@@ -3,14 +3,20 @@
     <echo value="Starting to compile Total_VULKAN" />
     <echo value="================================" />
 
-    <echo value="Vulkan path: ${VULKAN_SDK}" />
+    <set name="PATH" value="${VULKAN_SDK}" if="VULKAN_SDK" />
+    <set name="PATH" value="${VK_SDK_PATH}" if="VK_SDK_PATH" />
+    <set name="PATH" value="${VULKAN_DIRECTORY}" if="VULKAN_DIRECTORY" />
+
+    <error value="A Vulkan SDK directory wasn't found" unless="PATH" />
+
+    <echo value="Vulkan path: ${PATH}" />
     <echo value="                       " />
 
     <compiler id="cpp" replace="false">
-        <flag value="-I${VULKAN_SDK}/Include/" />
+        <flag value="-I${PATH}/Include/" />
     </compiler>
 
-    <files dir="${VULKAN_SDK}/Include/" id="src" tag="c">
+    <files dir="${PATH}/Include/" id="src" tag="c">
         <compilerflag value="/TC" />
 
         <file name="vulkan/vulkan_core.h" />
