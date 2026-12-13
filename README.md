@@ -8,3 +8,6 @@ A Haxe library with c++ bindings for Vulkan
 
 # Wiki
 In the future i'll include some small examples of how to do some stuff and how to handle some quirks like initializing pointers.
+
+# WIP
+This library is still being made, if you want find a bug or want an specific feature please don't hesitate to ask for it.
