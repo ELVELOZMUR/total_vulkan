@@ -6,7 +6,7 @@
     "contributors": [
         "ELVELOZMUR"
     ],
-    "version": "1.0.0-alpha",
+    "version": "1.0.1-alpha",
     "license": "Public",
     "tags": ["vulkan", "cross", "cpp"],
     "description": "c++ bindings for Vulkan",
