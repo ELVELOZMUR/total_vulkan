@@ -1,10 +1,10 @@
 package vulkan;
 
-import vulkan.VkStructs;
 import cpp.RawPointer;
 import cpp.UInt32;
 import vulkan.VkEnums;
 import vulkan.VkTypes;
+import vulkan.VkStructs;
 
 @:include("Volk/volk.c")
 @:native("Volk")

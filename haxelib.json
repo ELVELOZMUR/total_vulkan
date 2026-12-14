@@ -1,6 +1,7 @@
 {
     "name": "total_vulkan",
     "dependencies": {},
+    "url": "https://github.com/ELVELOZMUR/total_vulkan",
     "classPath": "vulkan/",
     "contributors": [
         "ELVELOZMUR"
@@ -8,6 +9,6 @@
     "version": "1.0.0-alpha",
     "license": "Public",
     "tags": ["vulkan", "cross", "cpp"],
-    "description": "Port of Vulkan to Haxe",
-    "releasenote": "Initial release"
+    "description": "c++ bindings for Vulkan",
+    "releasenote": "Forgot to include the url"
 }
