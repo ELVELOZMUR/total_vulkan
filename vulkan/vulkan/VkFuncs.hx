@@ -551,4 +551,154 @@ extern class VkFuncs {
 
 	@:native("vkCmdEndRenderPass")
 	public static extern function vkCmdEndRenderPass(commandBuffer:VkCommandBuffer):Void;
+
+	@:native("vkEnumerateInstanceVersion")
+	public static extern function vkEnumerateInstanceVersion(pApiVersion:RawPointer<UInt32>):VkResult;
+
+	@:native("vkBindBufferMemory2")
+	public static extern function vkBindBufferMemory2(device:VkDevice, bindInfoCount:UInt32, pBindInfos:RawConstPointer<VkBindBufferMemoryInfo>):VkResult;
+
+	@:native("vkBindImageMemory2")
+	public static extern function vkBindImageMemory2(device:VkDevice, bindInfoCount:UInt32, pBindInfos:RawConstPointer<VkBindImageMemoryInfo>):VkResult;
+
+	@:native("vkGetDeviceGroupPeerMemoryFeatures")
+	public static extern function vkGetDeviceGroupPeerMemoryFeatures(device:VkDevice, heapIndex:UInt32, localDeviceIndex_UInt32, remoteDeviceIndex:UInt32,
+		pPeerMemoryFeatures:RawPointer<VkPeerMemoryFeatureFlags>):Void;
+
+	@:native("vkCmdSetDeviceMask")
+	public static extern function vkCmdSetDeviceMask(commandBuffer:VkCommandBuffer, deviceMask:UInt32):Void;
+
+	@:native("vkEnumeratePhysicalDeviceGroups")
+	public static extern function vkEnumeratePhysicalDeviceGroups(instance:VkInstance, pPhysicalDeviceGroupCount:RawPointer<UInt32>,
+		pPhysicalDeviceGroupProperties:RawPointer<VkPhysicalDeviceGroupProperties>):VkResult;
+
+	@:native("vkGetImageMemoryRequirements2")
+	public static extern function vkGetImageMemoryRequirements2(device:VkDevice, pInfo:RawConstPointer<VkImageMemoryRequirementsInfo2>,
+		pMemoryRequirements:RawPointer<VkMemoryRequirements2>):Void;
+
+	@:native("vkGetBufferMemoryRequirements2")
+	public static extern function vkGetBufferMemoryRequirements2(device:VkDevice, pInfo:RawConstPointer<VkBufferMemoryRequirementsInfo2>,
+		pMemoryRequirements:RawPointer<VkMemoryRequirements2>):Void;
+
+	@:native("vkGetImageSparseMemoryRequirements2")
+	public static extern function vkGetImageSparseMemoryRequirements2(device:VkDevice, pInfo:RawConstPointer<VkImageSparseMemoryRequirementsInfo2>,
+		pSparseMemoryRequirementCount:RawPointer<UInt32>, pSparseMemoryRequirements:RawPointer<VkSparseImageMemoryRequirements2>):Void;
+
+	@:native("vkGetPhysicalDeviceFeatures2")
+	public static extern function vkGetPhysicalDeviceFeatures2(physicalDevice:VkPhysicalDevice, pFeatures:RawPointer<VkPhysicalDeviceFeatures2>):Void;
+
+	@:native("vkGetPhysicalDeviceProperties2")
+	public static extern function vkGetPhysicalDeviceProperties2(physicalDevice:VkPhysicalDevice, pProperties:RawPointer<VkPhysicalDeviceProperties2>):Void;
+
+	@:native("vkGetPhysicalDeviceFormatProperties2")
+	public static extern function vkGetPhysicalDeviceFormatProperties2(physicalDevice:VkPhysicalDevice, format:VkFormat,
+		pFormatProperties:RawPointer<VkFormatProperties2>):Void;
+
+	@:native("vkGetPhysicalDeviceImageFormatProperties2")
+	public static extern function vkGetPhysicalDeviceImageFormatProperties2(physicalDevice:VkPhysicalDevice,
+		pImageFormatInfo:RawConstPointer<VkPhysicalDeviceImageFormatInfo2>, pImageFormatProperties:RawPointer<VkImageFormatProperties2>):VkResult;
+
+	@:native("vkGetPhysicalDeviceQueueFamilyProperties2")
+	public static extern function vkGetPhysicalDeviceQueueFamilyProperties2(physicalDevice:VkPhysicalDevice, pQueueFamilyPropertyCount:UInt32,
+		pQueueFamilyProperties:VkQueueFamilyProperties2):Void;
+
+	@:native("vkGetPhysicalDeviceMemoryProperties2")
+	public static extern function vkGetPhysicalDeviceMemoryProperties2(physicalDevice:VkPhysicalDevice,
+		pMemoryProperties:RawPointer<VkPhysicalDeviceMemoryProperties2>):Void;
+
+	@:native("vkGetPhysicalDeviceSparseImageFormatProperties2")
+	public static extern function vkGetPhysicalDeviceSparseImageFormatProperties2(physicalDevice:VkPhysicalDevice,
+		pFormatInfo:RawConstPointer<VkPhysicalDeviceSparseImageFormatInfo2>, pPropertyCount:RawPointer<UInt32>,
+		pProperties:RawPointer<VkSparseImageFormatProperties2>):Void;
+
+	@:native("vkTrimCommandPool")
+	public static extern function vkTrimCommandPool(device:VkDevice, commandPool:VkCommandPool, flags:VkCommandPoolTrimFlags):Void;
+
+	@:native("vkGetDeviceQueue2")
+	public static extern function vkGetDeviceQueue2(device:VkDevice, pQueueInfo:RawConstPointer<VkDeviceQueueInfo2>, pQueue:VkQueue):Void;
+
+	@:native("vkGetPhysicalDeviceExternalBufferProperties")
+	public static extern function vkGetPhysicalDeviceExternalBufferProperties(physicalDevice:VkPhysicalDevice,
+		pExternalBufferInfo:RawConstPointer<VkPhysicalDeviceExternalBufferInfo>, pExternalBufferProperties:RawPointer<VkExternalBufferProperties>):Void;
+
+	@:native("vkGetPhysicalDeviceExternalFenceProperties")
+	public static extern function vkGetPhysicalDeviceExternalFenceProperties(physicalDevice:VkPhysicalDevice,
+		pExternalFenceInfo:RawConstPointer<VkPhysicalDeviceExternalFenceInfo>, pExternalFenceProperties:RawPointer<VkExternalFenceProperties>):Void;
+
+	@:native("vkGetPhysicalDeviceExternalSemaphoreProperties")
+	public static extern function vkGetPhysicalDeviceExternalSemaphoreProperties(physicalDevice:VkPhysicalDevice,
+		pExternalSemaphoreInfo:RawConstPointer<VkPhysicalDeviceExternalSemaphoreInfo>,
+		pExternalSemaphoreProperties:RawPointer<VkExternalSemaphoreProperties>):Void;
+
+	@:native("vkCmdDispatchBase")
+	public static extern function vkCmdDispatchBase(commandBuffer:VkCommandBuffer, baseGroupX:UInt32, baseGroupY:UInt32, baseGroupZ:UInt32,
+		groupCountX:UInt32, groupCountY:UInt32, groupCountZ:UInt32):Void;
+
+	@:native("vkCreateDescriptorUpdateTemplate")
+	public static extern function vkCreateDescriptorUpdateTemplate(device:VkDevice, pCreateInfo:RawConstPointer<VkDescriptorUpdateTemplateCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pDescriptorUpdateTemplate:RawPointer<VkDescriptorUpdateTemplate>):VkResult;
+
+	@:native("vkDestroyDescriptorUpdateTemplate")
+	public static extern function vkDestroyDescriptorUpdateTemplate(device:VkDevice, descriptorUpdateTemplate:VkDescriptorUpdateTemplate,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>):Void;
+
+	@:native("vkUpdateDescriptorSetWithTemplate")
+	public static extern function vkUpdateDescriptorSetWithTemplate(device:VkDevice, descriptorSet:VkDescriptorSet,
+		descriptorUpdateTemplate:VkDescriptorUpdateTemplate, pData:RawConstPointer<cpp.Void>):Void;
+
+	@:native("vkGetDescriptorSetLayoutSupport")
+	public static extern function vkGetDescriptorSetLayoutSupport(device:VkDevice, pCreateInfo:RawConstPointer<VkDescriptorSetLayoutCreateInfo>,
+		pSupport:RawPointer<VkDescriptorSetLayoutSupport>):Void;
+
+	@:native("vkCreateSamplerYcbcrConversion")
+	public static extern function vkCreateSamplerYcbcrConversion(device:VkDevice, pCreateInfo:RawConstPointer<VkSamplerYcbcrConversionCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pYcbcrConversion:RawPointer<VkSamplerYcbcrConversion>):VkResult;
+
+	@:native("vkDestroySamplerYcbcrConversion")
+	public static extern function vkDestroySamplerYcbcrConversion(device:VkDevice, ycbcrConversion:VkSamplerYcbcrConversion,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>):Void;
+
+	@:native("vkResetQueryPool")
+	public static extern function vkResetQueryPool(device:VkDevice, queryPool:VkQueryPool, firstQuery:UInt32, queryCount:UInt32):Void;
+
+	@:native("vkGetSemaphoreCounterValue")
+	public static extern function vkGetSemaphoreCounterValue(device:VkDevice, semaphore:VkSemaphore, pValue:RawPointer<UInt64>):VkResult;
+
+	@:native("vkWaitSemaphores")
+	public static extern function vkWaitSemaphores(device:VkDevice, pWaitInfo:RawConstPointer<VkSemaphoreWaitInfo>, timeout:UInt64):VkResult;
+
+	@:native("vkSignalSemaphore")
+	public static extern function vkSignalSemaphore(device:VkDevice, pSignalInfo:RawConstPointer<VkSemaphoreSignalInfo>):VkResult;
+
+	@:native("vkGetBufferDeviceAddress")
+	public static extern function vkGetBufferDeviceAddress(device:VkDevice, pInfo:RawConstPointer<VkBufferDeviceAddressInfo>):VkDeviceAddress;
+
+	@:native("vkGetBufferOpaqueCaptureAddress")
+	public static extern function vkGetBufferOpaqueCaptureAddress(device:VkDevice, pInfo:RawConstPointer<VkBufferDeviceAddressInfo>):UInt64;
+
+	@:native("vkGetDeviceMemoryOpaqueCaptureAddress")
+	public static extern function vkGetDeviceMemoryOpaqueCaptureAddress(device:VkDevice, pInfo:RawConstPointer<VkDeviceMemoryOpaqueCaptureAddressInfo>):UInt64;
+
+	@:native("vkCmdDrawIndirectCount")
+	public static extern function vkCmdDrawIndirectCount(commandBuffer:VkCommandBuffer, buffer:VkBuffer, offset:VkDeviceSize, countBuffer:VkBuffer,
+		countBufferOffset:VkDeviceSize, maxDrawCount:UInt32, stride:UInt32):Void;
+
+	@:native("vkCmdDrawIndexedIndirectCount")
+	public static extern function vkCmdDrawIndexedIndirectCount(commandBuffer:VkCommandBuffer, buffer:VkBuffer, offset:VkDeviceSize, countBuffer:VkBuffer,
+		countBufferOffset:VkDeviceSize, maxDrawCount:UInt32, stride:UInt32):Void;
+
+	@:native("vkCreateRenderPass2")
+	public static extern function vkCreateRenderPass2(device:VkDevice, pCreateInfo:RawConstPointer<VkRenderPassCreateInfo2>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pRenderPass:RawPointer<VkRenderPass>):VkResult;
+
+	@:native("vkCmdBeginRenderPass2")
+	public static extern function vkCmdBeginRenderPass2(commandBuffer:VkCommandBuffer, pRenderPassBegin:RawConstPointer<VkRenderPassBeginInfo>,
+		pSubpassBeginInfo:RawConstPointer<VkSubpassBeginInfo>):Void;
+
+	@:native("vkCmdNextSubpass2")
+	public static extern function vkCmdNextSubpass2(commandBuffer:VkCommandBuffer, pSubpassBeginInfo:RawConstPointer<VkSubpassBeginInfo>,
+		pSubpassEndInfo:RawConstPointer<VkSubpassEndInfo>):Void;
+
+	@:native("vkCmdEndRenderPass2")
+	public static extern function vkCmdEndRenderPass2(commandBuffer:VkCommandBuffer, pSubpassEndInfo:RawConstPointer<VkSubpassEndInfo>):Void;
 }

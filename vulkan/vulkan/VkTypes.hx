@@ -106,6 +106,10 @@ extern class VkDescriptorSet {}
 extern class VkDescriptorPool {}
 
 @:include("vulkan/vulkan_core.h")
+@:native("VkSurfaceKHR")
+extern class VkSurfaceKHR {}
+
+@:include("vulkan/vulkan_core.h")
 @:native("VkDeviceSize")
 typedef VkDeviceSize = UInt64;
 

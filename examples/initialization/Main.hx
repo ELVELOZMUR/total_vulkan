@@ -1,6 +1,5 @@
 package;
 
-import VkTypes.VkPhysicalDevice;
 import cpp.ConstPointer;
 import cpp.Pointer;
 import cpp.UInt32;
@@ -10,7 +9,7 @@ import cpp.NativeString;
 import vulkan.VkStructs;
 import vulkan.VkFlagbits;
 import vulkan.VkFuncs;
-import vulkan.VkTypes.VkInstance;
+import vulkan.VkTypes;
 import vulkan.Volk;
 
 class Main {

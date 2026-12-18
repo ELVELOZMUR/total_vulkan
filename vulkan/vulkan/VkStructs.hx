@@ -180,9 +180,9 @@ extern class VkInstanceCreateInfo {
 	var flags:VkInstanceCreateFlags;
 	var pApplicationInfo:RawConstPointer<VkApplicationInfo>;
 	var enabledLayerCount:UInt32;
-	var ppEnabledLayerNames:RawPointer<ConstPointer<cpp.Char>>;
+	var ppEnabledLayerNames:RawPointer<RawConstPointer<cpp.Char>>;
 	var enabledExtensionCount:UInt32;
-	var ppEnabledExtensionNames:RawPointer<ConstPointer<cpp.Char>>;
+	var ppEnabledExtensionNames:RawPointer<RawConstPointer<cpp.Char>>;
 }
 
 @:structAccess
@@ -1706,7 +1706,8 @@ extern class VkRenderPassBeginInfo {
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateInstance")
-typedef PFN_vkCreateInstance = Callable<(pCreateInfo:RawConstPointer<VkInstanceCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pInstance:RawPointer<VkInstance>) -> VkResult>;
+typedef PFN_vkCreateInstance = Callable<(pCreateInfo:RawConstPointer<VkInstanceCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>,
+		pInstance:RawPointer<VkInstance>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyInstance")
@@ -1714,7 +1715,8 @@ typedef PFN_vkDestroyInstance = Callable<(instance:VkInstance, pAllocator:RawCon
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkEnumeratePhysicalDevices")
-typedef PFN_vkEnumeratePhysicalDevices = Callable<(instance:VkInstance, pPhysicalDeviceCount:RawPointer<UInt32>, pPhysicalDevices:RawPointer<VkPhysicalDevice>) -> VkResult>;
+typedef PFN_vkEnumeratePhysicalDevices = Callable<(instance:VkInstance, pPhysicalDeviceCount:RawPointer<UInt32>,
+		pPhysicalDevices:RawPointer<VkPhysicalDevice>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetPhysicalDeviceFeatures")
@@ -1722,11 +1724,13 @@ typedef PFN_vkGetPhysicalDeviceFeatures = Callable<(physicalDevice:VkPhysicalDev
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetPhysicalDeviceFormatProperties")
-typedef PFN_vkGetPhysicalDeviceFormatProperties = Callable<(physicalDevice:VkPhysicalDevice, format:VkFormat, pFormatProperties:RawPointer<VkFormatProperties>) -> Void>;
+typedef PFN_vkGetPhysicalDeviceFormatProperties = Callable<(physicalDevice:VkPhysicalDevice, format:VkFormat,
+		pFormatProperties:RawPointer<VkFormatProperties>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetPhysicalDeviceImageFormatProperties")
-typedef PFN_vkGetPhysicalDeviceImageFormatProperties = Callable<(physicalDevice:VkPhysicalDevice, format:VkFormat, type:VkImageType, tiling:VkImageTiling, usage:VkImageUsageFlags, flags:VkImageCreateFlags, pImageFormatProperties:RawPointer<VkImageFormatProperties>) -> VkResult>;
+typedef PFN_vkGetPhysicalDeviceImageFormatProperties = Callable<(physicalDevice:VkPhysicalDevice, format:VkFormat, type:VkImageType, tiling:VkImageTiling,
+		usage:VkImageUsageFlags, flags:VkImageCreateFlags, pImageFormatProperties:RawPointer<VkImageFormatProperties>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetPhysicalDeviceProperties")
@@ -1734,11 +1738,13 @@ typedef PFN_vkGetPhysicalDeviceProperties = Callable<(physicalDevice:VkPhysicalD
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetPhysicalDeviceQueueFamilyProperties")
-typedef PFN_vkGetPhysicalDeviceQueueFamilyProperties = Callable<(physicalDevice:VkPhysicalDevice, pQueueFamilyPropertyCount:RawConstPointer<UInt32>, pQueueFamilyProperties:RawPointer<VkQueueFamilyProperties>) -> Void>;
+typedef PFN_vkGetPhysicalDeviceQueueFamilyProperties = Callable<(physicalDevice:VkPhysicalDevice, pQueueFamilyPropertyCount:RawConstPointer<UInt32>,
+		pQueueFamilyProperties:RawPointer<VkQueueFamilyProperties>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetPhysicalDeviceMemoryProperties")
-typedef PFN_vkGetPhysicalDeviceMemoryProperties = Callable<(physicalDevice:VkPhysicalDevice, pMemoryProperties:RawPointer<VkPhysicalDeviceMemoryProperties>) -> Void>;
+typedef PFN_vkGetPhysicalDeviceMemoryProperties = Callable<(physicalDevice:VkPhysicalDevice,
+		pMemoryProperties:RawPointer<VkPhysicalDeviceMemoryProperties>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetInstanceProcAddr")
@@ -1750,7 +1756,8 @@ typedef PFN_vkGetDeviceProcAddr = Callable<(device:VkDevice, pName:RawConstPoint
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateDevice")
-typedef PFN_vkCreateDevice = Callable<(physicalDevice:VkPhysicalDevice, pCreateInfo:RawConstPointer<VkDeviceCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pDevice:RawPointer<VkDevice>) -> VkResult>;
+typedef PFN_vkCreateDevice = Callable<(physicalDevice:VkPhysicalDevice, pCreateInfo:RawConstPointer<VkDeviceCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pDevice:RawPointer<VkDevice>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyDevice")
@@ -1758,11 +1765,13 @@ typedef PFN_vkDestroyDevice = Callable<(device:VkDevice, pAllocator:RawConstPoin
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkEnumerateInstanceExtensionProperties")
-typedef PFN_vkEnumerateInstanceExtensionProperties = Callable<(pLayerName:RawConstPointer<Char>, pPropertyCount:RawConstPointer<UInt32>, pProperties:RawPointer<VkExtensionProperties>) -> VkResult>;
+typedef PFN_vkEnumerateInstanceExtensionProperties = Callable<(pLayerName:RawConstPointer<Char>, pPropertyCount:RawConstPointer<UInt32>,
+		pProperties:RawPointer<VkExtensionProperties>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkEnumerateDeviceExtensionProperties")
-typedef PFN_vkEnumerateDeviceExtensionProperties = Callable<(physicalDevice:VkPhysicalDevice, pLayerName:RawConstPointer<Char>, pPropertyCount:RawConstPointer<UInt32>, pProperties:RawPointer<VkExtensionProperties>) -> VkResult>;
+typedef PFN_vkEnumerateDeviceExtensionProperties = Callable<(physicalDevice:VkPhysicalDevice, pLayerName:RawConstPointer<Char>,
+		pPropertyCount:RawConstPointer<UInt32>, pProperties:RawPointer<VkExtensionProperties>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkEnumerateInstanceLayerProperties")
@@ -1770,7 +1779,8 @@ typedef PFN_vkEnumerateInstanceLayerProperties = Callable<(pPropertyCount:RawCon
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkEnumerateDeviceLayerProperties")
-typedef PFN_vkEnumerateDeviceLayerProperties = Callable<(physicalDevice:VkPhysicalDevice, pPropertyCount:RawConstPointer<UInt32>, pProperties:RawPointer<VkLayerProperties>) -> VkResult>;
+typedef PFN_vkEnumerateDeviceLayerProperties = Callable<(physicalDevice:VkPhysicalDevice, pPropertyCount:RawConstPointer<UInt32>,
+		pProperties:RawPointer<VkLayerProperties>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetDeviceQueue")
@@ -1790,7 +1800,8 @@ typedef PFN_vkDeviceWaitIdle = Callable<(device:VkDevice) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkAllocateMemory")
-typedef PFN_vkAllocateMemory = Callable<(device:VkDevice, pAllocateInfo:RawConstPointer<VkMemoryAllocateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pMemory:RawPointer<VkDeviceMemory>) -> VkResult>;
+typedef PFN_vkAllocateMemory = Callable<(device:VkDevice, pAllocateInfo:RawConstPointer<VkMemoryAllocateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pMemory:RawPointer<VkDeviceMemory>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkFreeMemory")
@@ -1798,7 +1809,8 @@ typedef PFN_vkFreeMemory = Callable<(device:VkDevice, memory:VkDeviceMemory, pAl
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkMapMemory")
-typedef PFN_vkMapMemory = Callable<(device:VkDevice, memory:VkDeviceMemory, offset:VkDeviceSize, size:VkDeviceSize, flags:VkMemoryMapFlags, ppData:RawPointer<RawPointer<cpp.Void>>) -> VkResult>;
+typedef PFN_vkMapMemory = Callable<(device:VkDevice, memory:VkDeviceMemory, offset:VkDeviceSize, size:VkDeviceSize, flags:VkMemoryMapFlags,
+		ppData:RawPointer<RawPointer<cpp.Void>>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkUnmapMemory")
@@ -1810,7 +1822,8 @@ typedef PFN_vkFlushMappedMemoryRanges = Callable<(device:VkDevice, memoryRangeCo
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkInvalidateMappedMemoryRanges")
-typedef PFN_vkInvalidateMappedMemoryRanges = Callable<(device:VkDevice, memoryRangeCount:UInt32, pMemoryRanges:RawConstPointer<VkMappedMemoryRange>) -> VkResult>;
+typedef PFN_vkInvalidateMappedMemoryRanges = Callable<(device:VkDevice, memoryRangeCount:UInt32,
+		pMemoryRanges:RawConstPointer<VkMappedMemoryRange>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetDeviceMemoryCommitment")
@@ -1834,11 +1847,14 @@ typedef PFN_vkGetImageMemoryRequirements = Callable<(device:VkDevice, image:VkIm
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetImageSparseMemoryRequirements")
-typedef PFN_vkGetImageSparseMemoryRequirements = Callable<(device:VkDevice, image:VkImage, pSparseMemoryRequirementCount:RawConstPointer<UInt32>, pSparseMemoryRequirements:RawPointer<VkSparseImageMemoryRequirements>) -> Void>;
+typedef PFN_vkGetImageSparseMemoryRequirements = Callable<(device:VkDevice, image:VkImage, pSparseMemoryRequirementCount:RawConstPointer<UInt32>,
+		pSparseMemoryRequirements:RawPointer<VkSparseImageMemoryRequirements>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetPhysicalDeviceSparseImageFormatProperties")
-typedef PFN_vkGetPhysicalDeviceSparseImageFormatProperties = Callable<(physicalDevice:VkPhysicalDevice, format:VkFormat, type:VkImageType, samples:VkSampleCountFlagBits, usage:VkImageUsageFlags, tiling:VkImageTiling, pPropertyCount:RawConstPointer<UInt32>, pProperties:RawPointer<VkSparseImageFormatProperties>) -> Void>;
+typedef PFN_vkGetPhysicalDeviceSparseImageFormatProperties = Callable<(physicalDevice:VkPhysicalDevice, format:VkFormat, type:VkImageType,
+		samples:VkSampleCountFlagBits, usage:VkImageUsageFlags, tiling:VkImageTiling, pPropertyCount:RawConstPointer<UInt32>,
+		pProperties:RawPointer<VkSparseImageFormatProperties>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkQueueBindSparse")
@@ -1846,7 +1862,8 @@ typedef PFN_vkQueueBindSparse = Callable<(queue:VkQueue, bindInfoCount:UInt32, p
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateFence")
-typedef PFN_vkCreateFence = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkFenceCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pFence:RawPointer<VkFence>) -> VkResult>;
+typedef PFN_vkCreateFence = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkFenceCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>,
+		pFence:RawPointer<VkFence>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyFence")
@@ -1866,7 +1883,8 @@ typedef PFN_vkWaitForFences = Callable<(device:VkDevice, fenceCount:UInt32, pFen
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateSemaphore")
-typedef PFN_vkCreateSemaphore = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkSemaphoreCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pSemaphore:RawPointer<VkSemaphore>) -> VkResult>;
+typedef PFN_vkCreateSemaphore = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkSemaphoreCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pSemaphore:RawPointer<VkSemaphore>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroySemaphore")
@@ -1874,7 +1892,8 @@ typedef PFN_vkDestroySemaphore = Callable<(device:VkDevice, semaphore:VkSemaphor
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateQueryPool")
-typedef PFN_vkCreateQueryPool = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkQueryPoolCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pQueryPool:RawPointer<VkQueryPool>) -> VkResult>;
+typedef PFN_vkCreateQueryPool = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkQueryPoolCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pQueryPool:RawPointer<VkQueryPool>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyQueryPool")
@@ -1882,11 +1901,13 @@ typedef PFN_vkDestroyQueryPool = Callable<(device:VkDevice, queryPool:VkQueryPoo
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetQueryPoolResults")
-typedef PFN_vkGetQueryPoolResults = Callable<(device:VkDevice, queryPool:VkQueryPool, firstQuery:UInt32, queryCount:UInt32, dataSize:SizeT, pData:RawConstPointer<Void>, stride:VkDeviceSize, flags:VkQueryResultFlags) -> VkResult>;
+typedef PFN_vkGetQueryPoolResults = Callable<(device:VkDevice, queryPool:VkQueryPool, firstQuery:UInt32, queryCount:UInt32, dataSize:SizeT,
+		pData:RawConstPointer<Void>, stride:VkDeviceSize, flags:VkQueryResultFlags) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateBuffer")
-typedef PFN_vkCreateBuffer = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkBufferCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pBuffer:RawPointer<VkBuffer>) -> VkResult>;
+typedef PFN_vkCreateBuffer = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkBufferCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>,
+		pBuffer:RawPointer<VkBuffer>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyBuffer")
@@ -1894,7 +1915,8 @@ typedef PFN_vkDestroyBuffer = Callable<(device:VkDevice, buffer:VkBuffer, pAlloc
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateImage")
-typedef PFN_vkCreateImage = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkImageCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pImage:RawPointer<VkImage>) -> VkResult>;
+typedef PFN_vkCreateImage = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkImageCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>,
+		pImage:RawPointer<VkImage>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyImage")
@@ -1902,11 +1924,13 @@ typedef PFN_vkDestroyImage = Callable<(device:VkDevice, image:VkImage, pAllocato
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetImageSubresourceLayout")
-typedef PFN_vkGetImageSubresourceLayout = Callable<(device:VkDevice, image:VkImage, pSubresource:RawConstPointer<VkImageSubresource>, pLayout:RawPointer<VkSubresourceLayout>) -> Void>;
+typedef PFN_vkGetImageSubresourceLayout = Callable<(device:VkDevice, image:VkImage, pSubresource:RawConstPointer<VkImageSubresource>,
+		pLayout:RawPointer<VkSubresourceLayout>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateImageView")
-typedef PFN_vkCreateImageView = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkImageViewCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pView:RawPointer<VkImageView>) -> VkResult>;
+typedef PFN_vkCreateImageView = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkImageViewCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pView:RawPointer<VkImageView>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyImageView")
@@ -1914,7 +1938,8 @@ typedef PFN_vkDestroyImageView = Callable<(device:VkDevice, imageView:VkImageVie
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateCommandPool")
-typedef PFN_vkCreateCommandPool = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkCommandPoolCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pCommandPool:RawPointer<VkCommandPool>) -> VkResult>;
+typedef PFN_vkCreateCommandPool = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkCommandPoolCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pCommandPool:RawPointer<VkCommandPool>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyCommandPool")
@@ -1926,11 +1951,13 @@ typedef PFN_vkResetCommandPool = Callable<(device:VkDevice, commandPool:VkComman
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkAllocateCommandBuffers")
-typedef PFN_vkAllocateCommandBuffers = Callable<(device:VkDevice, pAllocateInfo:RawConstPointer<VkCommandBufferAllocateInfo>, pCommandBuffers:RawPointer<VkCommandBuffer>) -> VkResult>;
+typedef PFN_vkAllocateCommandBuffers = Callable<(device:VkDevice, pAllocateInfo:RawConstPointer<VkCommandBufferAllocateInfo>,
+		pCommandBuffers:RawPointer<VkCommandBuffer>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkFreeCommandBuffers")
-typedef PFN_vkFreeCommandBuffers = Callable<(device:VkDevice, commandPool:VkCommandPool, commandBufferCount:UInt32, pCommandBuffers:RawConstPointer<VkCommandBuffer>) -> Void>;
+typedef PFN_vkFreeCommandBuffers = Callable<(device:VkDevice, commandPool:VkCommandPool, commandBufferCount:UInt32,
+		pCommandBuffers:RawConstPointer<VkCommandBuffer>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkBeginCommandBuffer")
@@ -1946,23 +1973,28 @@ typedef PFN_vkResetCommandBuffer = Callable<(commandBuffer:VkCommandBuffer, flag
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdCopyBuffer")
-typedef PFN_vkCmdCopyBuffer = Callable<(commandBuffer:VkCommandBuffer, srcBuffer:VkBuffer, dstBuffer:VkBuffer, regionCount:UInt32, pRegions:RawConstPointer<VkBufferCopy>) -> Void>;
+typedef PFN_vkCmdCopyBuffer = Callable<(commandBuffer:VkCommandBuffer, srcBuffer:VkBuffer, dstBuffer:VkBuffer, regionCount:UInt32,
+		pRegions:RawConstPointer<VkBufferCopy>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdCopyImage")
-typedef PFN_vkCmdCopyImage = Callable<(commandBuffer:VkCommandBuffer, srcImage:VkImage, srcImageLayout:VkImageLayout, dstImage:VkImage, dstImageLayout:VkImageLayout, regionCount:UInt32, pRegions:RawConstPointer<VkImageCopy>) -> Void>;
+typedef PFN_vkCmdCopyImage = Callable<(commandBuffer:VkCommandBuffer, srcImage:VkImage, srcImageLayout:VkImageLayout, dstImage:VkImage,
+		dstImageLayout:VkImageLayout, regionCount:UInt32, pRegions:RawConstPointer<VkImageCopy>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdCopyBufferToImage")
-typedef PFN_vkCmdCopyBufferToImage = Callable<(commandBuffer:VkCommandBuffer, srcBuffer:VkBuffer, dstImage:VkImage, dstImageLayout:VkImageLayout, regionCount:UInt32, pRegions:RawConstPointer<VkBufferImageCopy>) -> Void>;
+typedef PFN_vkCmdCopyBufferToImage = Callable<(commandBuffer:VkCommandBuffer, srcBuffer:VkBuffer, dstImage:VkImage, dstImageLayout:VkImageLayout,
+		regionCount:UInt32, pRegions:RawConstPointer<VkBufferImageCopy>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdCopyImageToBuffer")
-typedef PFN_vkCmdCopyImageToBuffer = Callable<(commandBuffer:VkCommandBuffer, srcImage:VkImage, srcImageLayout:VkImageLayout, dstBuffer:VkBuffer, regionCount:UInt32, pRegions:RawConstPointer<VkBufferImageCopy>) -> Void>;
+typedef PFN_vkCmdCopyImageToBuffer = Callable<(commandBuffer:VkCommandBuffer, srcImage:VkImage, srcImageLayout:VkImageLayout, dstBuffer:VkBuffer,
+		regionCount:UInt32, pRegions:RawConstPointer<VkBufferImageCopy>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdUpdateBuffer")
-typedef PFN_vkCmdUpdateBuffer = Callable<(commandBuffer:VkCommandBuffer, dstBuffer:VkBuffer, dstOffset:VkDeviceSize, dataSize:VkDeviceSize, pData:RawConstPointer<Void>) -> Void>;
+typedef PFN_vkCmdUpdateBuffer = Callable<(commandBuffer:VkCommandBuffer, dstBuffer:VkBuffer, dstOffset:VkDeviceSize, dataSize:VkDeviceSize,
+		pData:RawConstPointer<Void>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdFillBuffer")
@@ -1970,7 +2002,10 @@ typedef PFN_vkCmdFillBuffer = Callable<(commandBuffer:VkCommandBuffer, dstBuffer
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdPipelineBarrier")
-typedef PFN_vkCmdPipelineBarrier = Callable<(commandBuffer:VkCommandBuffer, srcStageMask:VkPipelineStageFlags, dstStageMask:VkPipelineStageFlags, dependencyFlags:VkDependencyFlags, memoryBarrierCount:UInt32, pMemoryBarriers:RawConstPointer<VkMemoryBarrier>, bufferMemoryBarrierCount:UInt32, pBufferMemoryBarriers:RawConstPointer<VkBufferMemoryBarrier>, imageMemoryBarrierCount:UInt32, pImageMemoryBarriers:RawConstPointer<VkImageMemoryBarrier>) -> Void>;
+typedef PFN_vkCmdPipelineBarrier = Callable<(commandBuffer:VkCommandBuffer, srcStageMask:VkPipelineStageFlags, dstStageMask:VkPipelineStageFlags,
+		dependencyFlags:VkDependencyFlags, memoryBarrierCount:UInt32, pMemoryBarriers:RawConstPointer<VkMemoryBarrier>, bufferMemoryBarrierCount:UInt32,
+		pBufferMemoryBarriers:RawConstPointer<VkBufferMemoryBarrier>, imageMemoryBarrierCount:UInt32,
+		pImageMemoryBarriers:RawConstPointer<VkImageMemoryBarrier>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdBeginQuery")
@@ -1990,15 +2025,18 @@ typedef PFN_vkCmdWriteTimestamp = Callable<(commandBuffer:VkCommandBuffer, pipel
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdCopyQueryPoolResults")
-typedef PFN_vkCmdCopyQueryPoolResults = Callable<(commandBuffer:VkCommandBuffer, queryPool:VkQueryPool, firstQuery:UInt32, queryCount:UInt32, dstBuffer:VkBuffer, dstOffset:VkDeviceSize, stride:VkDeviceSize, flags:VkQueryResultFlags) -> Void>;
+typedef PFN_vkCmdCopyQueryPoolResults = Callable<(commandBuffer:VkCommandBuffer, queryPool:VkQueryPool, firstQuery:UInt32, queryCount:UInt32,
+		dstBuffer:VkBuffer, dstOffset:VkDeviceSize, stride:VkDeviceSize, flags:VkQueryResultFlags) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdExecuteCommands")
-typedef PFN_vkCmdExecuteCommands = Callable<(commandBuffer:VkCommandBuffer, commandBufferCount:UInt32, pCommandBuffers:RawConstPointer<VkCommandBuffer>) -> Void>;
+typedef PFN_vkCmdExecuteCommands = Callable<(commandBuffer:VkCommandBuffer, commandBufferCount:UInt32,
+		pCommandBuffers:RawConstPointer<VkCommandBuffer>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateEvent")
-typedef PFN_vkCreateEvent = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkEventCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pEvent:RawPointer<VkEvent>) -> VkResult>;
+typedef PFN_vkCreateEvent = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkEventCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>,
+		pEvent:RawPointer<VkEvent>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyEvent")
@@ -2018,7 +2056,8 @@ typedef PFN_vkResetEvent = Callable<(device:VkDevice, event:VkEvent) -> VkResult
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateBufferView")
-typedef PFN_vkCreateBufferView = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkBufferViewCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pView:RawPointer<VkBufferView>) -> VkResult>;
+typedef PFN_vkCreateBufferView = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkBufferViewCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pView:RawPointer<VkBufferView>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyBufferView")
@@ -2026,7 +2065,8 @@ typedef PFN_vkDestroyBufferView = Callable<(device:VkDevice, bufferView:VkBuffer
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateShaderModule")
-typedef PFN_vkCreateShaderModule = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkShaderModuleCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pShaderModule:RawPointer<VkShaderModule>) -> VkResult>;
+typedef PFN_vkCreateShaderModule = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkShaderModuleCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pShaderModule:RawPointer<VkShaderModule>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyShaderModule")
@@ -2034,7 +2074,8 @@ typedef PFN_vkDestroyShaderModule = Callable<(device:VkDevice, shaderModule:VkSh
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreatePipelineCache")
-typedef PFN_vkCreatePipelineCache = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkPipelineCacheCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pPipelineCache:RawPointer<VkPipelineCache>) -> VkResult>;
+typedef PFN_vkCreatePipelineCache = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkPipelineCacheCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pPipelineCache:RawPointer<VkPipelineCache>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyPipelineCache")
@@ -2042,15 +2083,19 @@ typedef PFN_vkDestroyPipelineCache = Callable<(device:VkDevice, pipelineCache:Vk
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkGetPipelineCacheData")
-typedef PFN_vkGetPipelineCacheData = Callable<(device:VkDevice, pipelineCache:VkPipelineCache, pDataSize:RawConstPointer<SizeT>, pData:RawPointer<Void>) -> VkResult>;
+typedef PFN_vkGetPipelineCacheData = Callable<(device:VkDevice, pipelineCache:VkPipelineCache, pDataSize:RawConstPointer<SizeT>,
+		pData:RawPointer<Void>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkMergePipelineCaches")
-typedef PFN_vkMergePipelineCaches = Callable<(device:VkDevice, dstCache:VkPipelineCache, srcCacheCount:UInt32, pSrcCaches:RawConstPointer<VkPipelineCache>) -> VkResult>;
+typedef PFN_vkMergePipelineCaches = Callable<(device:VkDevice, dstCache:VkPipelineCache, srcCacheCount:UInt32,
+		pSrcCaches:RawConstPointer<VkPipelineCache>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateComputePipelines")
-typedef PFN_vkCreateComputePipelines = Callable<(device:VkDevice, pipelineCache:VkPipelineCache, createInfoCount:UInt32, pCreateInfos:RawConstPointer<VkComputePipelineCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pPipelines:RawPointer<VkPipeline>) -> VkResult>;
+typedef PFN_vkCreateComputePipelines = Callable<(device:VkDevice, pipelineCache:VkPipelineCache, createInfoCount:UInt32,
+		pCreateInfos:RawConstPointer<VkComputePipelineCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>,
+		pPipelines:RawPointer<VkPipeline>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyPipeline")
@@ -2058,7 +2103,8 @@ typedef PFN_vkDestroyPipeline = Callable<(device:VkDevice, pipeline:VkPipeline, 
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreatePipelineLayout")
-typedef PFN_vkCreatePipelineLayout = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkPipelineLayoutCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pPipelineLayout:RawPointer<VkPipelineLayout>) -> VkResult>;
+typedef PFN_vkCreatePipelineLayout = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkPipelineLayoutCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pPipelineLayout:RawPointer<VkPipelineLayout>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyPipelineLayout")
@@ -2066,7 +2112,8 @@ typedef PFN_vkDestroyPipelineLayout = Callable<(device:VkDevice, pipelineLayout:
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateSampler")
-typedef PFN_vkCreateSampler = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkSamplerCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pSampler:RawPointer<VkSampler>) -> VkResult>;
+typedef PFN_vkCreateSampler = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkSamplerCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>,
+		pSampler:RawPointer<VkSampler>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroySampler")
@@ -2074,15 +2121,18 @@ typedef PFN_vkDestroySampler = Callable<(device:VkDevice, sampler:VkSampler, pAl
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateDescriptorSetLayout")
-typedef PFN_vkCreateDescriptorSetLayout = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkDescriptorSetLayoutCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pSetLayout:RawPointer<VkDescriptorSetLayout>) -> VkResult>;
+typedef PFN_vkCreateDescriptorSetLayout = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkDescriptorSetLayoutCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pSetLayout:RawPointer<VkDescriptorSetLayout>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyDescriptorSetLayout")
-typedef PFN_vkDestroyDescriptorSetLayout = Callable<(device:VkDevice, descriptorSetLayout:VkDescriptorSetLayout, pAllocator:RawConstPointer<VkAllocationCallbacks>) -> Void>;
+typedef PFN_vkDestroyDescriptorSetLayout = Callable<(device:VkDevice, descriptorSetLayout:VkDescriptorSetLayout,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateDescriptorPool")
-typedef PFN_vkCreateDescriptorPool = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkDescriptorPoolCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pDescriptorPool:RawPointer<VkDescriptorPool>) -> VkResult>;
+typedef PFN_vkCreateDescriptorPool = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkDescriptorPoolCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pDescriptorPool:RawPointer<VkDescriptorPool>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyDescriptorPool")
@@ -2094,15 +2144,18 @@ typedef PFN_vkResetDescriptorPool = Callable<(device:VkDevice, descriptorPool:Vk
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkAllocateDescriptorSets")
-typedef PFN_vkAllocateDescriptorSets = Callable<(device:VkDevice, pAllocateInfo:RawConstPointer<VkDescriptorSetAllocateInfo>, pDescriptorSets:RawPointer<VkDescriptorSet>) -> VkResult>;
+typedef PFN_vkAllocateDescriptorSets = Callable<(device:VkDevice, pAllocateInfo:RawConstPointer<VkDescriptorSetAllocateInfo>,
+		pDescriptorSets:RawPointer<VkDescriptorSet>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkFreeDescriptorSets")
-typedef PFN_vkFreeDescriptorSets = Callable<(device:VkDevice, descriptorPool:VkDescriptorPool, descriptorSetCount:UInt32, pDescriptorSets:RawConstPointer<VkDescriptorSet>) -> VkResult>;
+typedef PFN_vkFreeDescriptorSets = Callable<(device:VkDevice, descriptorPool:VkDescriptorPool, descriptorSetCount:UInt32,
+		pDescriptorSets:RawConstPointer<VkDescriptorSet>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkUpdateDescriptorSets")
-typedef PFN_vkUpdateDescriptorSets = Callable<(device:VkDevice, descriptorWriteCount:UInt32, pDescriptorWrites:RawConstPointer<VkWriteDescriptorSet>, descriptorCopyCount:UInt32, pDescriptorCopies:RawConstPointer<VkCopyDescriptorSet>) -> Void>;
+typedef PFN_vkUpdateDescriptorSets = Callable<(device:VkDevice, descriptorWriteCount:UInt32, pDescriptorWrites:RawConstPointer<VkWriteDescriptorSet>,
+		descriptorCopyCount:UInt32, pDescriptorCopies:RawConstPointer<VkCopyDescriptorSet>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdBindPipeline")
@@ -2110,11 +2163,14 @@ typedef PFN_vkCmdBindPipeline = Callable<(commandBuffer:VkCommandBuffer, pipelin
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdBindDescriptorSets")
-typedef PFN_vkCmdBindDescriptorSets = Callable<(commandBuffer:VkCommandBuffer, pipelineBindPoint:VkPipelineBindPoint, layout:VkPipelineLayout, firstSet:UInt32, descriptorSetCount:UInt32, pDescriptorSets:RawConstPointer<VkDescriptorSet>, dynamicOffsetCount:UInt32, pDynamicOffsets:RawConstPointer<UInt32>) -> Void>;
+typedef PFN_vkCmdBindDescriptorSets = Callable<(commandBuffer:VkCommandBuffer, pipelineBindPoint:VkPipelineBindPoint, layout:VkPipelineLayout,
+		firstSet:UInt32, descriptorSetCount:UInt32, pDescriptorSets:RawConstPointer<VkDescriptorSet>, dynamicOffsetCount:UInt32,
+		pDynamicOffsets:RawConstPointer<UInt32>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdClearColorImage")
-typedef PFN_vkCmdClearColorImage = Callable<(commandBuffer:VkCommandBuffer, image:VkImage, imageLayout:VkImageLayout, pColor:RawConstPointer<VkClearColorValue>, rangeCount:UInt32, pRanges:RawConstPointer<VkImageSubresourceRange>) -> Void>;
+typedef PFN_vkCmdClearColorImage = Callable<(commandBuffer:VkCommandBuffer, image:VkImage, imageLayout:VkImageLayout,
+		pColor:RawConstPointer<VkClearColorValue>, rangeCount:UInt32, pRanges:RawConstPointer<VkImageSubresourceRange>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdDispatch")
@@ -2134,19 +2190,26 @@ typedef PFN_vkCmdResetEvent = Callable<(commandBuffer:VkCommandBuffer, event:VkE
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdWaitEvents")
-typedef PFN_vkCmdWaitEvents = Callable<(commandBuffer:VkCommandBuffer, eventCount:UInt32, pEvents:RawConstPointer<VkEvent>, srcStageMask:VkPipelineStageFlags, dstStageMask:VkPipelineStageFlags, memoryBarrierCount:UInt32, pMemoryBarriers:RawConstPointer<VkMemoryBarrier>, bufferMemoryBarrierCount:UInt32, pBufferMemoryBarriers:RawConstPointer<VkBufferMemoryBarrier>, imageMemoryBarrierCount:UInt32, pImageMemoryBarriers:RawConstPointer<VkImageMemoryBarrier>) -> Void>;
+typedef PFN_vkCmdWaitEvents = Callable<(commandBuffer:VkCommandBuffer, eventCount:UInt32, pEvents:RawConstPointer<VkEvent>, srcStageMask:VkPipelineStageFlags,
+		dstStageMask:VkPipelineStageFlags, memoryBarrierCount:UInt32, pMemoryBarriers:RawConstPointer<VkMemoryBarrier>, bufferMemoryBarrierCount:UInt32,
+		pBufferMemoryBarriers:RawConstPointer<VkBufferMemoryBarrier>, imageMemoryBarrierCount:UInt32,
+		pImageMemoryBarriers:RawConstPointer<VkImageMemoryBarrier>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdPushConstants")
-typedef PFN_vkCmdPushConstants = Callable<(commandBuffer:VkCommandBuffer, layout:VkPipelineLayout, stageFlags:VkShaderStageFlags, offset:UInt32, size:UInt32, pValues:RawConstPointer<Void>) -> Void>;
+typedef PFN_vkCmdPushConstants = Callable<(commandBuffer:VkCommandBuffer, layout:VkPipelineLayout, stageFlags:VkShaderStageFlags, offset:UInt32, size:UInt32,
+		pValues:RawConstPointer<Void>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateGraphicsPipelines")
-typedef PFN_vkCreateGraphicsPipelines = Callable<(device:VkDevice, pipelineCache:VkPipelineCache, createInfoCount:UInt32, pCreateInfos:RawConstPointer<VkGraphicsPipelineCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pPipelines:RawPointer<VkPipeline>) -> VkResult>;
+typedef PFN_vkCreateGraphicsPipelines = Callable<(device:VkDevice, pipelineCache:VkPipelineCache, createInfoCount:UInt32,
+		pCreateInfos:RawConstPointer<VkGraphicsPipelineCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>,
+		pPipelines:RawPointer<VkPipeline>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateFramebuffer")
-typedef PFN_vkCreateFramebuffer = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkFramebufferCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pFramebuffer:RawPointer<VkFramebuffer>) -> VkResult>;
+typedef PFN_vkCreateFramebuffer = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkFramebufferCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pFramebuffer:RawPointer<VkFramebuffer>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyFramebuffer")
@@ -2154,7 +2217,8 @@ typedef PFN_vkDestroyFramebuffer = Callable<(device:VkDevice, framebuffer:VkFram
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCreateRenderPass")
-typedef PFN_vkCreateRenderPass = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkRenderPassCreateInfo>, pAllocator:RawConstPointer<VkAllocationCallbacks>, pRenderPass:RawPointer<VkRenderPass>) -> VkResult>;
+typedef PFN_vkCreateRenderPass = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkRenderPassCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pRenderPass:RawPointer<VkRenderPass>) -> VkResult>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkDestroyRenderPass")
@@ -2166,7 +2230,8 @@ typedef PFN_vkGetRenderAreaGranularity = Callable<(device:VkDevice, renderPass:V
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdSetViewport")
-typedef PFN_vkCmdSetViewport = Callable<(commandBuffer:VkCommandBuffer, firstViewport:UInt32, viewportCount:UInt32, pViewports:RawConstPointer<VkViewport>) -> Void>;
+typedef PFN_vkCmdSetViewport = Callable<(commandBuffer:VkCommandBuffer, firstViewport:UInt32, viewportCount:UInt32,
+		pViewports:RawConstPointer<VkViewport>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdSetScissor")
@@ -2178,7 +2243,8 @@ typedef PFN_vkCmdSetLineWidth = Callable<(commandBuffer:VkCommandBuffer, lineWid
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdSetDepthBias")
-typedef PFN_vkCmdSetDepthBias = Callable<(commandBuffer:VkCommandBuffer, depthBiasConstantFactor:Float32, depthBiasClamp:Float32, depthBiasSlopeFactor:Float32) -> Void>;
+typedef PFN_vkCmdSetDepthBias = Callable<(commandBuffer:VkCommandBuffer, depthBiasConstantFactor:Float32, depthBiasClamp:Float32,
+		depthBiasSlopeFactor:Float32) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdSetBlendConstants")
@@ -2206,7 +2272,8 @@ typedef PFN_vkCmdBindIndexBuffer = Callable<(commandBuffer:VkCommandBuffer, buff
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdBindVertexBuffers")
-typedef PFN_vkCmdBindVertexBuffers = Callable<(commandBuffer:VkCommandBuffer, firstBinding:UInt32, bindingCount:UInt32, pBuffers:RawConstPointer<VkBuffer>, pOffsets:RawConstPointer<VkDeviceSize>) -> Void>;
+typedef PFN_vkCmdBindVertexBuffers = Callable<(commandBuffer:VkCommandBuffer, firstBinding:UInt32, bindingCount:UInt32, pBuffers:RawConstPointer<VkBuffer>,
+		pOffsets:RawConstPointer<VkDeviceSize>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdDraw")
@@ -2214,7 +2281,8 @@ typedef PFN_vkCmdDraw = Callable<(commandBuffer:VkCommandBuffer, vertexCount:UIn
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdDrawIndexed")
-typedef PFN_vkCmdDrawIndexed = Callable<(commandBuffer:VkCommandBuffer, indexCount:UInt32, instanceCount:UInt32, firstIndex:UInt32, vertexOffset:Int, firstInstance:UInt32) -> Void>;
+typedef PFN_vkCmdDrawIndexed = Callable<(commandBuffer:VkCommandBuffer, indexCount:UInt32, instanceCount:UInt32, firstIndex:UInt32, vertexOffset:Int,
+		firstInstance:UInt32) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdDrawIndirect")
@@ -2226,23 +2294,28 @@ typedef PFN_vkCmdDrawIndexedIndirect = Callable<(commandBuffer:VkCommandBuffer, 
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdBlitImage")
-typedef PFN_vkCmdBlitImage = Callable<(commandBuffer:VkCommandBuffer, srcImage:VkImage, srcImageLayout:VkImageLayout, dstImage:VkImage, dstImageLayout:VkImageLayout, regionCount:UInt32, pRegions:RawConstPointer<VkImageBlit>, filter:VkFilter) -> Void>;
+typedef PFN_vkCmdBlitImage = Callable<(commandBuffer:VkCommandBuffer, srcImage:VkImage, srcImageLayout:VkImageLayout, dstImage:VkImage,
+		dstImageLayout:VkImageLayout, regionCount:UInt32, pRegions:RawConstPointer<VkImageBlit>, filter:VkFilter) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdClearDepthStencilImage")
-typedef PFN_vkCmdClearDepthStencilImage = Callable<(commandBuffer:VkCommandBuffer, image:VkImage, imageLayout:VkImageLayout, pDepthStencil:RawConstPointer<VkClearDepthStencilValue>, rangeCount:UInt32, pRanges:RawConstPointer<VkImageSubresourceRange>) -> Void>;
+typedef PFN_vkCmdClearDepthStencilImage = Callable<(commandBuffer:VkCommandBuffer, image:VkImage, imageLayout:VkImageLayout,
+		pDepthStencil:RawConstPointer<VkClearDepthStencilValue>, rangeCount:UInt32, pRanges:RawConstPointer<VkImageSubresourceRange>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdClearAttachments")
-typedef PFN_vkCmdClearAttachments = Callable<(commandBuffer:VkCommandBuffer, attachmentCount:UInt32, pAttachments:RawConstPointer<VkClearAttachment>, rectCount:UInt32, pRects:RawConstPointer<VkClearRect>) -> Void>;
+typedef PFN_vkCmdClearAttachments = Callable<(commandBuffer:VkCommandBuffer, attachmentCount:UInt32, pAttachments:RawConstPointer<VkClearAttachment>,
+		rectCount:UInt32, pRects:RawConstPointer<VkClearRect>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdResolveImage")
-typedef PFN_vkCmdResolveImage = Callable<(commandBuffer:VkCommandBuffer, srcImage:VkImage, srcImageLayout:VkImageLayout, dstImage:VkImage, dstImageLayout:VkImageLayout, regionCount:UInt32, pRegions:RawConstPointer<VkImageResolve>) -> Void>;
+typedef PFN_vkCmdResolveImage = Callable<(commandBuffer:VkCommandBuffer, srcImage:VkImage, srcImageLayout:VkImageLayout, dstImage:VkImage,
+		dstImageLayout:VkImageLayout, regionCount:UInt32, pRegions:RawConstPointer<VkImageResolve>) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdBeginRenderPass")
-typedef PFN_vkCmdBeginRenderPass = Callable<(commandBuffer:VkCommandBuffer, pRenderPassBegin:RawConstPointer<VkRenderPassBeginInfo>, contents:VkSubpassContents) -> Void>;
+typedef PFN_vkCmdBeginRenderPass = Callable<(commandBuffer:VkCommandBuffer, pRenderPassBegin:RawConstPointer<VkRenderPassBeginInfo>,
+		contents:VkSubpassContents) -> Void>;
 
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdNextSubpass")
@@ -2251,3 +2324,1670 @@ typedef PFN_vkCmdNextSubpass = Callable<(commandBuffer:VkCommandBuffer, contents
 @:include("vulkan/vulkan_core.h")
 @:native("PFN_vkCmdEndRenderPass")
 typedef PFN_vkCmdEndRenderPass = Callable<(commandBuffer:VkCommandBuffer) -> Void>;
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkBindBufferMemoryInfo")
+extern class VkBindBufferMemoryInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var buffer:VkBuffer;
+	var memory:VkDeviceMemory;
+	var memoryOffset:VkDeviceSize;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkBindImageMemoryInfo")
+extern class VkBindImageMemoryInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var image:VkImage;
+	var memory:VkDeviceMemory;
+	var memoryOffset:VkDeviceSize;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkMemoryDedicatedRequirements")
+extern class VkMemoryDedicatedRequirements {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var prefersDedicatedAllocation:VkBool32;
+	var requiresDedicatedAllocation:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkMemoryDedicatedAllocateInfo")
+extern class VkMemoryDedicatedAllocateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var image:VkImage;
+	var buffer:VkBuffer;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkMemoryAllocateFlagsInfo")
+extern class VkMemoryAllocateFlagsInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var flags:VkMemoryAllocateFlags;
+	var deviceMask:UInt32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDeviceGroupCommandBufferBeginInfo")
+extern class VkDeviceGroupCommandBufferBeginInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var deviceMask:UInt32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDeviceGroupSubmitInfo")
+extern class VkDeviceGroupSubmitInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var waitSemaphoreCount:UInt32;
+	var pWaitSemaphoreDeviceIndices:RawConstPointer<UInt32>;
+	var commandBufferCount:UInt32;
+	var pCommandBufferDeviceMasks:RawConstPointer<UInt32>;
+	var signalSemaphoreCount:UInt32;
+	var pSignalSemaphoreDeviceIndices:RawConstPointer<UInt32>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDeviceGroupBindSparseInfo")
+extern class VkDeviceGroupBindSparseInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var resourceDeviceIndex:UInt32;
+	var memoryDeviceIndex:UInt32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkBindBufferMemoryDeviceGroupInfo")
+extern class VkBindBufferMemoryDeviceGroupInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var deviceIndexCount:UInt32;
+	var pDeviceIndices:RawConstPointer<UInt32>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkBindImageMemoryDeviceGroupInfo")
+extern class VkBindImageMemoryDeviceGroupInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var deviceIndexCount:UInt32;
+	var pDeviceIndices:RawConstPointer<UInt32>;
+	var splitInstanceBindRegionCount:UInt32;
+	var pSplitInstanceBindRegions:RawConstPointer<VkRect2D>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceGroupProperties")
+extern class VkPhysicalDeviceGroupProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var physicalDeviceCount:UInt32;
+
+	/**
+	 * length 32
+	* **/
+	var physicalDevices:RawPointer<VkPhysicalDevice>;
+
+	var subsetAllocation:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDeviceGroupDeviceCreateInfo")
+extern class VkDeviceGroupDeviceCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var physicalDeviceCount:UInt32;
+	var pPhysicalDevices:RawConstPointer<VkPhysicalDevice>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkBufferMemoryRequirementsInfo2")
+extern class VkBufferMemoryRequirementsInfo2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var buffer:VkBuffer;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkImageMemoryRequirementsInfo2")
+extern class VkImageMemoryRequirementsInfo2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var image:VkImage;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkImageSparseMemoryRequirementsInfo2")
+extern class VkImageSparseMemoryRequirementsInfo2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var image:VkImage;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkMemoryRequirements2")
+extern class VkMemoryRequirements2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var memoryRequirements:VkMemoryRequirements;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSparseImageMemoryRequirements2")
+extern class VkSparseImageMemoryRequirements2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var memoryRequirements:VkSparseImageMemoryRequirements;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceFeatures2")
+extern class VkPhysicalDeviceFeatures2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var features:VkPhysicalDeviceFeatures;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceProperties2")
+extern class VkPhysicalDeviceProperties2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var properties:VkPhysicalDeviceProperties;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkFormatProperties2")
+extern class VkFormatProperties2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var formatProperties:VkFormatProperties;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkImageFormatProperties2")
+extern class VkImageFormatProperties2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var imageFormatProperties:VkImageFormatProperties;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceImageFormatInfo2")
+extern class VkPhysicalDeviceImageFormatInfo2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var format:VkFormat;
+	var type:VkImageType;
+	var tiling:VkImageTiling;
+	var usage:VkImageUsageFlags;
+	var flags:VkImageCreateFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkQueueFamilyProperties2")
+extern class VkQueueFamilyProperties2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var queueFamilyProperties:VkQueueFamilyProperties;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceMemoryProperties2")
+extern class VkPhysicalDeviceMemoryProperties2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var memoryProperties:VkPhysicalDeviceMemoryProperties;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSparseImageFormatProperties2")
+extern class VkSparseImageFormatProperties2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var properties:VkSparseImageFormatProperties;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceSparseImageFormatInfo2")
+extern class VkPhysicalDeviceSparseImageFormatInfo2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var format:VkFormat;
+	var type:VkImageType;
+	var samples:VkSampleCountFlagBits;
+	var usage:VkImageUsageFlags;
+	var tiling:VkImageTiling;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkImageViewUsageCreateInfo")
+extern class VkImageViewUsageCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var usage:VkImageUsageFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceProtectedMemoryFeatures")
+extern class VkPhysicalDeviceProtectedMemoryFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var protectedMemory:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceProtectedMemoryProperties")
+extern class VkPhysicalDeviceProtectedMemoryProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var protectedNoFault:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDeviceQueueInfo2")
+extern class VkDeviceQueueInfo2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var flags:VkDeviceQueueCreateFlags;
+	var queueFamilyIndex:UInt32;
+	var queueIndex:UInt32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkProtectedSubmitInfo")
+extern class VkProtectedSubmitInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var protectedSubmit:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkBindImagePlaneMemoryInfo")
+extern class VkBindImagePlaneMemoryInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var planeAspect:VkImageAspectFlagBits;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkImagePlaneMemoryRequirementsInfo")
+extern class VkImagePlaneMemoryRequirementsInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var planeAspect:VkImageAspectFlagBits;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkExternalMemoryProperties")
+extern class VkExternalMemoryProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var externalMemoryFeatures:VkExternalMemoryFeatureFlags;
+	var exportFromImportedHandleTypes:VkExternalMemoryHandleTypeFlags;
+	var compatibleHandleTypes:VkExternalMemoryHandleTypeFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceExternalImageFormatInfo")
+extern class VkPhysicalDeviceExternalImageFormatInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var handleType:VkExternalMemoryHandleTypeFlagBits;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkExternalImageFormatProperties")
+extern class VkExternalImageFormatProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var externalMemoryProperties:VkExternalMemoryProperties;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceExternalBufferInfo")
+extern class VkPhysicalDeviceExternalBufferInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var flags:VkBufferCreateFlags;
+	var usage:VkBufferUsageFlags;
+	var handleType:VkExternalMemoryHandleTypeFlagBits;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkExternalBufferProperties")
+extern class VkExternalBufferProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var externalMemoryProperties:VkExternalMemoryProperties;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceIDProperties")
+extern class VkPhysicalDeviceIDProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+
+	/**
+	 * length 16
+	* **/
+	var deviceUUID:RawPointer<UInt8>;
+
+	/**
+	 * length 16
+	* **/
+	var driverUUID:RawPointer<UInt8>;
+
+	/**
+	 * length 16
+	* **/
+	var deviceLUID:RawPointer<UInt8>;
+
+	var deviceNodeMask:UInt32;
+	var deviceLUIDValid:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkExternalMemoryImageCreateInfo")
+extern class VkExternalMemoryImageCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var handleTypes:VkExternalMemoryHandleTypeFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkExternalMemoryBufferCreateInfo")
+extern class VkExternalMemoryBufferCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var handleTypes:VkExternalMemoryHandleTypeFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkExportMemoryAllocateInfo")
+extern class VkExportMemoryAllocateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var handleTypes:VkExternalMemoryHandleTypeFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceExternalFenceInfo")
+extern class VkPhysicalDeviceExternalFenceInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var handleType:VkExternalFenceHandleTypeFlagBits;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkExternalFenceProperties")
+extern class VkExternalFenceProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var exportFromImportedHandleTypes:VkExternalFenceHandleTypeFlags;
+	var compatibleHandleTypes:VkExternalFenceHandleTypeFlags;
+	var externalFenceFeatures:VkExternalFenceFeatureFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkExportFenceCreateInfo")
+extern class VkExportFenceCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var handleTypes:VkExternalFenceHandleTypeFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkExportSemaphoreCreateInfo")
+extern class VkExportSemaphoreCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var handleTypes:VkExternalSemaphoreHandleTypeFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceExternalSemaphoreInfo")
+extern class VkPhysicalDeviceExternalSemaphoreInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var handleType:VkExternalSemaphoreHandleTypeFlagBits;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkExternalSemaphoreProperties")
+extern class VkExternalSemaphoreProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var exportFromImportedHandleTypes:VkExternalSemaphoreHandleTypeFlags;
+	var compatibleHandleTypes:VkExternalSemaphoreHandleTypeFlags;
+	var externalSemaphoreFeatures:VkExternalSemaphoreFeatureFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceSubgroupProperties")
+extern class VkPhysicalDeviceSubgroupProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var subgroupSize:UInt32;
+	var supportedStages:VkShaderStageFlags;
+	var supportedOperations:VkSubgroupFeatureFlags;
+	var quadOperationsInAllStages:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDevice16BitStorageFeatures")
+extern class VkPhysicalDevice16BitStorageFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var storageBuffer16BitAccess:VkBool32;
+	var uniformAndStorageBuffer16BitAccess:VkBool32;
+	var storagePushConstant16:VkBool32;
+	var storageInputOutput16:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceVariablePointersFeatures")
+extern class VkPhysicalDeviceVariablePointersFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var variablePointersStorageBuffer:VkBool32;
+	var variablePointers:VkBool32;
+}
+
+typedef VkPhysicalDeviceVariablePointerFeatures = VkPhysicalDeviceVariablePointersFeatures;
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDescriptorUpdateTemplateEntry")
+extern class VkDescriptorUpdateTemplateEntry {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var dstBinding:UInt32;
+	var dstArrayElement:UInt32;
+	var descriptorCount:UInt32;
+	var descriptorType:VkDescriptorType;
+	var offset:SizeT;
+	var stride:SizeT;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDescriptorUpdateTemplateCreateInfo")
+extern class VkDescriptorUpdateTemplateCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var flags:VkDescriptorUpdateTemplateCreateFlags;
+	var descriptorUpdateEntryCount:UInt32;
+	var pDescriptorUpdateEntries:RawConstPointer<VkDescriptorUpdateTemplateEntry>;
+	var templateType:VkDescriptorUpdateTemplateType;
+	var descriptorSetLayout:VkDescriptorSetLayout;
+	var pipelineBindPoint:VkPipelineBindPoint;
+	var pipelineLayout:VkPipelineLayout;
+	var set:UInt32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceMaintenance3Properties")
+extern class VkPhysicalDeviceMaintenance3Properties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var maxPerSetDescriptors:UInt32;
+	var maxMemoryAllocationSize:VkDeviceSize;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDescriptorSetLayoutSupport")
+extern class VkDescriptorSetLayoutSupport {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var supported:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSamplerYcbcrConversionCreateInfo")
+extern class VkSamplerYcbcrConversionCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var format:VkFormat;
+	var ycbcrModel:VkSamplerYcbcrModelConversion;
+	var ycbcrRange:VkSamplerYcbcrRange;
+	var components:VkComponentMapping;
+	var xChromaOffset:VkChromaLocation;
+	var yChromaOffset:VkChromaLocation;
+	var chromaFilter:VkFilter;
+	var forceExplicitReconstruction:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSamplerYcbcrConversionInfo")
+extern class VkSamplerYcbcrConversionInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	// var conversion:VkSamplerYcbcrConversion;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceSamplerYcbcrConversionFeatures")
+extern class VkPhysicalDeviceSamplerYcbcrConversionFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var samplerYcbcrConversion:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSamplerYcbcrConversionImageFormatProperties")
+extern class VkSamplerYcbcrConversionImageFormatProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var combinedImageSamplerDescriptorCount:UInt32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDeviceGroupRenderPassBeginInfo")
+extern class VkDeviceGroupRenderPassBeginInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var deviceMask:UInt32;
+	var deviceRenderAreaCount:UInt32;
+	var pDeviceRenderAreas:RawConstPointer<VkRect2D>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDevicePointClippingProperties")
+extern class VkPhysicalDevicePointClippingProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var pointClippingBehavior:VkPointClippingBehavior;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkInputAttachmentAspectReference")
+extern class VkInputAttachmentAspectReference {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var subpass:UInt32;
+	var inputAttachmentIndex:UInt32;
+	var aspectMask:VkImageAspectFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkRenderPassInputAttachmentAspectCreateInfo")
+extern class VkRenderPassInputAttachmentAspectCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var aspectReferenceCount:UInt32;
+	var pAspectReferences:RawConstPointer<VkInputAttachmentAspectReference>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPipelineTessellationDomainOriginStateCreateInfo")
+extern class VkPipelineTessellationDomainOriginStateCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var domainOrigin:VkTessellationDomainOrigin;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkRenderPassMultiviewCreateInfo")
+extern class VkRenderPassMultiviewCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var subpassCount:UInt32;
+	var pViewMasks:RawConstPointer<UInt32>;
+	var dependencyCount:UInt32;
+	var pViewOffsets:RawConstPointer<Int>;
+	var correlationMaskCount:UInt32;
+	var pCorrelationMasks:RawConstPointer<UInt32>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceMultiviewFeatures")
+extern class VkPhysicalDeviceMultiviewFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var multiview:VkBool32;
+	var multiviewGeometryShader:VkBool32;
+	var multiviewTessellationShader:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceMultiviewProperties")
+extern class VkPhysicalDeviceMultiviewProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var maxMultiviewViewCount:UInt32;
+	var maxMultiviewInstanceIndex:UInt32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceShaderDrawParametersFeatures")
+extern class VkPhysicalDeviceShaderDrawParametersFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var shaderDrawParameters:VkBool32;
+}
+
+typedef PFN_vkEnumerateInstanceVersion = Callable<(pApiVersion:RawPointer<UInt32>) -> VkResult>;
+typedef PFN_vkBindBufferMemory2 = Callable<(device:VkDevice, bindInfoCount:UInt32, pBindInfos:RawConstPointer<VkBindBufferMemoryInfo>) -> VkResult>;
+typedef PFN_vkBindImageMemory2 = Callable<(device:VkDevice, bindInfoCount:UInt32, pBindInfos:RawConstPointer<VkBindImageMemoryInfo>) -> VkResult>;
+
+typedef PFN_vkGetDeviceGroupPeerMemoryFeatures = Callable<(device:VkDevice, heapIndex:UInt32, localDeviceIndex:UInt32, remoteDeviceIndex:UInt32,
+		pPeerMemoryFeatures:RawPointer<VkPeerMemoryFeatureFlags>) -> Void>;
+
+typedef PFN_vkCmdSetDeviceMask = Callable<(commandBuffer:VkCommandBuffer, deviceMask:UInt32) -> Void>;
+
+typedef PFN_vkEnumeratePhysicalDeviceGroups = Callable<(instance:VkInstance, pPhysicalDeviceGroupCount:RawConstPointer<UInt32>,
+		pPhysicalDeviceGroupProperties:RawPointer<VkPhysicalDeviceGroupProperties>) -> VkResult>;
+
+typedef PFN_vkGetImageMemoryRequirements2 = Callable<(device:VkDevice, pInfo:RawConstPointer<VkImageMemoryRequirementsInfo2>,
+		pMemoryRequirements:RawPointer<VkMemoryRequirements2>) -> Void>;
+
+typedef PFN_vkGetBufferMemoryRequirements2 = Callable<(device:VkDevice, pInfo:RawConstPointer<VkBufferMemoryRequirementsInfo2>,
+		pMemoryRequirements:RawPointer<VkMemoryRequirements2>) -> Void>;
+
+typedef PFN_vkGetImageSparseMemoryRequirements2 = Callable<(device:VkDevice, pInfo:RawConstPointer<VkImageSparseMemoryRequirementsInfo2>,
+		pSparseMemoryRequirementCount:RawConstPointer<UInt32>, pSparseMemoryRequirements:RawPointer<VkSparseImageMemoryRequirements2>) -> Void>;
+
+typedef PFN_vkGetPhysicalDeviceFeatures2 = Callable<(physicalDevice:VkPhysicalDevice, pFeatures:RawPointer<VkPhysicalDeviceFeatures2>) -> Void>;
+typedef PFN_vkGetPhysicalDeviceProperties2 = Callable<(physicalDevice:VkPhysicalDevice, pProperties:RawPointer<VkPhysicalDeviceProperties2>) -> Void>;
+
+typedef PFN_vkGetPhysicalDeviceFormatProperties2 = Callable<(physicalDevice:VkPhysicalDevice, format:VkFormat,
+		pFormatProperties:RawPointer<VkFormatProperties2>) -> Void>;
+
+typedef PFN_vkGetPhysicalDeviceImageFormatProperties2 = Callable<(physicalDevice:VkPhysicalDevice,
+		pImageFormatInfo:RawConstPointer<VkPhysicalDeviceImageFormatInfo2>, pImageFormatProperties:RawPointer<VkImageFormatProperties2>) -> VkResult>;
+
+typedef PFN_vkGetPhysicalDeviceQueueFamilyProperties2 = Callable<(physicalDevice:VkPhysicalDevice, pQueueFamilyPropertyCount:RawConstPointer<UInt32>,
+		pQueueFamilyProperties:RawPointer<VkQueueFamilyProperties2>) -> Void>;
+
+typedef PFN_vkGetPhysicalDeviceMemoryProperties2 = Callable<(physicalDevice:VkPhysicalDevice,
+		pMemoryProperties:RawPointer<VkPhysicalDeviceMemoryProperties2>) -> Void>;
+
+typedef PFN_vkGetPhysicalDeviceSparseImageFormatProperties2 = Callable<(physicalDevice:VkPhysicalDevice,
+		pFormatInfo:RawConstPointer<VkPhysicalDeviceSparseImageFormatInfo2>, pPropertyCount:RawConstPointer<UInt32>,
+		pProperties:RawPointer<VkSparseImageFormatProperties2>) -> Void>;
+
+typedef PFN_vkTrimCommandPool = Callable<(device:VkDevice, commandPool:VkCommandPool, flags:VkCommandPoolTrimFlags) -> Void>;
+typedef PFN_vkGetDeviceQueue2 = Callable<(device:VkDevice, pQueueInfo:RawConstPointer<VkDeviceQueueInfo2>, pQueue:RawPointer<VkQueue>) -> Void>;
+
+typedef PFN_vkGetPhysicalDeviceExternalBufferProperties = Callable<(physicalDevice:VkPhysicalDevice,
+		pExternalBufferInfo:RawConstPointer<VkPhysicalDeviceExternalBufferInfo>, pExternalBufferProperties:RawPointer<VkExternalBufferProperties>) -> Void>;
+
+typedef PFN_vkGetPhysicalDeviceExternalFenceProperties = Callable<(physicalDevice:VkPhysicalDevice,
+		pExternalFenceInfo:RawConstPointer<VkPhysicalDeviceExternalFenceInfo>, pExternalFenceProperties:RawPointer<VkExternalFenceProperties>) -> Void>;
+
+typedef PFN_vkGetPhysicalDeviceExternalSemaphoreProperties = Callable<(physicalDevice:VkPhysicalDevice,
+		pExternalSemaphoreInfo:RawConstPointer<VkPhysicalDeviceExternalSemaphoreInfo>,
+		pExternalSemaphoreProperties:RawPointer<VkExternalSemaphoreProperties>) -> Void>;
+
+typedef PFN_vkCmdDispatchBase = Callable<(commandBuffer:VkCommandBuffer, baseGroupX:UInt32, baseGroupY:UInt32, baseGroupZ:UInt32, groupCountX:UInt32,
+		groupCountY:UInt32, groupCountZ:UInt32) -> Void>;
+
+typedef PFN_vkCreateDescriptorUpdateTemplate = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkDescriptorUpdateTemplateCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pDescriptorUpdateTemplate:RawPointer<VkDescriptorUpdateTemplate>) -> VkResult>;
+
+typedef PFN_vkDestroyDescriptorUpdateTemplate = Callable<(device:VkDevice, descriptorUpdateTemplate:VkDescriptorUpdateTemplate,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>) -> Void>;
+
+typedef PFN_vkUpdateDescriptorSetWithTemplate = Callable<(device:VkDevice, descriptorSet:VkDescriptorSet, descriptorUpdateTemplate:VkDescriptorUpdateTemplate,
+		pData:RawConstPointer<Void>) -> Void>;
+
+typedef PFN_vkGetDescriptorSetLayoutSupport = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkDescriptorSetLayoutCreateInfo>,
+		pSupport:RawPointer<VkDescriptorSetLayoutSupport>) -> Void>;
+
+typedef PFN_vkCreateSamplerYcbcrConversion = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkSamplerYcbcrConversionCreateInfo>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pYcbcrConversion:RawPointer<VkSamplerYcbcrConversion>) -> VkResult>;
+
+typedef PFN_vkDestroySamplerYcbcrConversion = Callable<(device:VkDevice, ycbcrConversion:VkSamplerYcbcrConversion,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>) -> Void>;
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkConformanceVersion")
+extern class VkConformanceVersion {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var major:UInt8;
+	var minor:UInt8;
+	var subminor:UInt8;
+	var patch:UInt8;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceDriverProperties")
+extern class VkPhysicalDeviceDriverProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var driverID:VkDriverId;
+
+	/**
+	 * length 256
+	* **/
+	var driverName:RawPointer<cpp.Char>;
+
+	/**
+	 * length 256
+	* **/
+	var driverInfo:RawPointer<cpp.Char>;
+
+	var conformanceVersion:VkConformanceVersion;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceVulkan11Features")
+extern class VkPhysicalDeviceVulkan11Features {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var storageBuffer16BitAccess:VkBool32;
+	var uniformAndStorageBuffer16BitAccess:VkBool32;
+	var storagePushConstant16:VkBool32;
+	var storageInputOutput16:VkBool32;
+	var multiview:VkBool32;
+	var multiviewGeometryShader:VkBool32;
+	var multiviewTessellationShader:VkBool32;
+	var variablePointersStorageBuffer:VkBool32;
+	var variablePointers:VkBool32;
+	var protectedMemory:VkBool32;
+	var samplerYcbcrConversion:VkBool32;
+	var shaderDrawParameters:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceVulkan11Properties")
+extern class VkPhysicalDeviceVulkan11Properties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+
+	/**
+	 * length 16
+	* **/
+	var deviceUUID:RawPointer<UInt8>;
+
+	/**
+	 * length 16
+	* **/
+	var driverUUID:RawPointer<UInt8>;
+
+	/**
+	 * length 8
+	* **/
+	var deviceLUID:RawPointer<UInt8>;
+
+	var deviceNodeMask:UInt32;
+	var deviceLUIDValid:VkBool32;
+	var subgroupSize:UInt32;
+	var subgroupSupportedStages:VkShaderStageFlags;
+	var subgroupSupportedOperations:VkSubgroupFeatureFlags;
+	var subgroupQuadOperationsInAllStages:VkBool32;
+	var pointClippingBehavior:VkPointClippingBehavior;
+	var maxMultiviewViewCount:UInt32;
+	var maxMultiviewInstanceIndex:UInt32;
+	var protectedNoFault:VkBool32;
+	var maxPerSetDescriptors:UInt32;
+	var maxMemoryAllocationSize:VkDeviceSize;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceVulkan12Features")
+extern class VkPhysicalDeviceVulkan12Features {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var samplerMirrorClampToEdge:VkBool32;
+	var drawIndirectCount:VkBool32;
+	var storageBuffer8BitAccess:VkBool32;
+	var uniformAndStorageBuffer8BitAccess:VkBool32;
+	var storagePushConstant8:VkBool32;
+	var shaderBufferInt64Atomics:VkBool32;
+	var shaderSharedInt64Atomics:VkBool32;
+	var shaderFloat16:VkBool32;
+	var shaderInt8:VkBool32;
+	var descriptorIndexing:VkBool32;
+	var shaderInputAttachmentArrayDynamicIndexing:VkBool32;
+	var shaderUniformTexelBufferArrayDynamicIndexing:VkBool32;
+	var shaderStorageTexelBufferArrayDynamicIndexing:VkBool32;
+	var shaderUniformBufferArrayNonUniformIndexing:VkBool32;
+	var shaderSampledImageArrayNonUniformIndexing:VkBool32;
+	var shaderStorageBufferArrayNonUniformIndexing:VkBool32;
+	var shaderStorageImageArrayNonUniformIndexing:VkBool32;
+	var shaderInputAttachmentArrayNonUniformIndexing:VkBool32;
+	var shaderUniformTexelBufferArrayNonUniformIndexing:VkBool32;
+	var shaderStorageTexelBufferArrayNonUniformIndexing:VkBool32;
+	var descriptorBindingUniformBufferUpdateAfterBind:VkBool32;
+	var descriptorBindingSampledImageUpdateAfterBind:VkBool32;
+	var descriptorBindingStorageImageUpdateAfterBind:VkBool32;
+	var descriptorBindingStorageBufferUpdateAfterBind:VkBool32;
+	var descriptorBindingUniformTexelBufferUpdateAfterBind:VkBool32;
+	var descriptorBindingStorageTexelBufferUpdateAfterBind:VkBool32;
+	var descriptorBindingUpdateUnusedWhilePending:VkBool32;
+	var descriptorBindingPartiallyBound:VkBool32;
+	var descriptorBindingVariableDescriptorCount:VkBool32;
+	var runtimeDescriptorArray:VkBool32;
+	var samplerFilterMinmax:VkBool32;
+	var scalarBlockLayout:VkBool32;
+	var imagelessFramebuffer:VkBool32;
+	var uniformBufferStandardLayout:VkBool32;
+	var shaderSubgroupExtendedTypes:VkBool32;
+	var separateDepthStencilLayouts:VkBool32;
+	var hostQueryReset:VkBool32;
+	var timelineSemaphore:VkBool32;
+	var bufferDeviceAddress:VkBool32;
+	var bufferDeviceAddressCaptureReplay:VkBool32;
+	var bufferDeviceAddressMultiDevice:VkBool32;
+	var vulkanMemoryModel:VkBool32;
+	var vulkanMemoryModelDeviceScope:VkBool32;
+	var vulkanMemoryModelAvailabilityVisibilityChains:VkBool32;
+	var shaderOutputViewportIndex:VkBool32;
+	var shaderOutputLayer:VkBool32;
+	var subgroupBroadcastDynamicId:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceVulkan12Properties")
+extern class VkPhysicalDeviceVulkan12Properties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var driverID:VkDriverId;
+
+	/**
+	 * 256
+	* **/
+	var driverName:RawPointer<cpp.Char>;
+
+	/**
+	 * 256
+	* **/
+	var driverInfo:RawPointer<cpp.Char>;
+
+	var conformanceVersion:VkConformanceVersion;
+	var denormBehaviorIndependence:VkShaderFloatControlsIndependence;
+	var roundingModeIndependence:VkShaderFloatControlsIndependence;
+	var shaderSignedZeroInfNanPreserveFloat16:VkBool32;
+	var shaderSignedZeroInfNanPreserveFloat32:VkBool32;
+	var shaderSignedZeroInfNanPreserveFloat64:VkBool32;
+	var shaderDenormPreserveFloat16:VkBool32;
+	var shaderDenormPreserveFloat32:VkBool32;
+	var shaderDenormPreserveFloat64:VkBool32;
+	var shaderDenormFlushToZeroFloat16:VkBool32;
+	var shaderDenormFlushToZeroFloat32:VkBool32;
+	var shaderDenormFlushToZeroFloat64:VkBool32;
+	var shaderRoundingModeRTEFloat16:VkBool32;
+	var shaderRoundingModeRTEFloat32:VkBool32;
+	var shaderRoundingModeRTEFloat64:VkBool32;
+	var shaderRoundingModeRTZFloat16:VkBool32;
+	var shaderRoundingModeRTZFloat32:VkBool32;
+	var shaderRoundingModeRTZFloat64:VkBool32;
+	var maxUpdateAfterBindDescriptorsInAllPools:UInt32;
+	var shaderUniformBufferArrayNonUniformIndexingNative:VkBool32;
+	var shaderSampledImageArrayNonUniformIndexingNative:VkBool32;
+	var shaderStorageBufferArrayNonUniformIndexingNative:VkBool32;
+	var shaderStorageImageArrayNonUniformIndexingNative:VkBool32;
+	var shaderInputAttachmentArrayNonUniformIndexingNative:VkBool32;
+	var robustBufferAccessUpdateAfterBind:VkBool32;
+	var quadDivergentImplicitLod:VkBool32;
+	var maxPerStageDescriptorUpdateAfterBindSamplers:UInt32;
+	var maxPerStageDescriptorUpdateAfterBindUniformBuffers:UInt32;
+	var maxPerStageDescriptorUpdateAfterBindStorageBuffers:UInt32;
+	var maxPerStageDescriptorUpdateAfterBindSampledImages:UInt32;
+	var maxPerStageDescriptorUpdateAfterBindStorageImages:UInt32;
+	var maxPerStageDescriptorUpdateAfterBindInputAttachments:UInt32;
+	var maxPerStageUpdateAfterBindResources:UInt32;
+	var maxDescriptorSetUpdateAfterBindSamplers:UInt32;
+	var maxDescriptorSetUpdateAfterBindUniformBuffers:UInt32;
+	var maxDescriptorSetUpdateAfterBindUniformBuffersDynamic:UInt32;
+	var maxDescriptorSetUpdateAfterBindStorageBuffers:UInt32;
+	var maxDescriptorSetUpdateAfterBindStorageBuffersDynamic:UInt32;
+	var maxDescriptorSetUpdateAfterBindSampledImages:UInt32;
+	var maxDescriptorSetUpdateAfterBindStorageImages:UInt32;
+	var maxDescriptorSetUpdateAfterBindInputAttachments:UInt32;
+	var supportedDepthResolveModes:VkResolveModeFlags;
+	var supportedStencilResolveModes:VkResolveModeFlags;
+	var independentResolveNone:VkBool32;
+	var independentResolve:VkBool32;
+	var filterMinmaxSingleComponentFormats:VkBool32;
+	var filterMinmaxImageComponentMapping:VkBool32;
+	var maxTimelineSemaphoreValueDifference:UInt64;
+	var framebufferIntegerColorSampleCounts:VkSampleCountFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkImageFormatListCreateInfo")
+extern class VkImageFormatListCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var viewFormatCount:UInt32;
+	var pViewFormats:RawConstPointer<VkFormat>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceVulkanMemoryModelFeatures")
+extern class VkPhysicalDeviceVulkanMemoryModelFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var vulkanMemoryModel:VkBool32;
+	var vulkanMemoryModelDeviceScope:VkBool32;
+	var vulkanMemoryModelAvailabilityVisibilityChains:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceHostQueryResetFeatures")
+extern class VkPhysicalDeviceHostQueryResetFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var hostQueryReset:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceTimelineSemaphoreFeatures")
+extern class VkPhysicalDeviceTimelineSemaphoreFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var timelineSemaphore:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceTimelineSemaphoreProperties")
+extern class VkPhysicalDeviceTimelineSemaphoreProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var maxTimelineSemaphoreValueDifference:UInt64;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSemaphoreTypeCreateInfo")
+extern class VkSemaphoreTypeCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var semaphoreType:VkSemaphoreType;
+	var initialValue:UInt64;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkTimelineSemaphoreSubmitInfo")
+extern class VkTimelineSemaphoreSubmitInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var waitSemaphoreValueCount:UInt32;
+	var pWaitSemaphoreValues:RawConstPointer<UInt64>;
+	var signalSemaphoreValueCount:UInt32;
+	var pSignalSemaphoreValues:RawConstPointer<UInt64>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSemaphoreWaitInfo")
+extern class VkSemaphoreWaitInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var flags:VkSemaphoreWaitFlags;
+	var semaphoreCount:UInt32;
+	var pSemaphores:RawConstPointer<VkSemaphore>;
+	var pValues:RawConstPointer<UInt64>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSemaphoreSignalInfo")
+extern class VkSemaphoreSignalInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var semaphore:VkSemaphore;
+	var value:UInt64;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceBufferDeviceAddressFeatures")
+extern class VkPhysicalDeviceBufferDeviceAddressFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var bufferDeviceAddress:VkBool32;
+	var bufferDeviceAddressCaptureReplay:VkBool32;
+	var bufferDeviceAddressMultiDevice:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkBufferDeviceAddressInfo")
+extern class VkBufferDeviceAddressInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var buffer:VkBuffer;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkBufferOpaqueCaptureAddressCreateInfo")
+extern class VkBufferOpaqueCaptureAddressCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var opaqueCaptureAddress:UInt64;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkMemoryOpaqueCaptureAddressAllocateInfo")
+extern class VkMemoryOpaqueCaptureAddressAllocateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var opaqueCaptureAddress:UInt64;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDeviceMemoryOpaqueCaptureAddressInfo")
+extern class VkDeviceMemoryOpaqueCaptureAddressInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var memory:VkDeviceMemory;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDevice8BitStorageFeatures")
+extern class VkPhysicalDevice8BitStorageFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var storageBuffer8BitAccess:VkBool32;
+	var uniformAndStorageBuffer8BitAccess:VkBool32;
+	var storagePushConstant8:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceShaderAtomicInt64Features")
+extern class VkPhysicalDeviceShaderAtomicInt64Features {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var shaderBufferInt64Atomics:VkBool32;
+	var shaderSharedInt64Atomics:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceShaderFloat16Int8Features")
+extern class VkPhysicalDeviceShaderFloat16Int8Features {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var shaderFloat16:VkBool32;
+	var shaderInt8:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceFloatControlsProperties")
+extern class VkPhysicalDeviceFloatControlsProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var denormBehaviorIndependence:VkShaderFloatControlsIndependence;
+	var roundingModeIndependence:VkShaderFloatControlsIndependence;
+	var shaderSignedZeroInfNanPreserveFloat16:VkBool32;
+	var shaderSignedZeroInfNanPreserveFloat32:VkBool32;
+	var shaderSignedZeroInfNanPreserveFloat64:VkBool32;
+	var shaderDenormPreserveFloat16:VkBool32;
+	var shaderDenormPreserveFloat32:VkBool32;
+	var shaderDenormPreserveFloat64:VkBool32;
+	var shaderDenormFlushToZeroFloat16:VkBool32;
+	var shaderDenormFlushToZeroFloat32:VkBool32;
+	var shaderDenormFlushToZeroFloat64:VkBool32;
+	var shaderRoundingModeRTEFloat16:VkBool32;
+	var shaderRoundingModeRTEFloat32:VkBool32;
+	var shaderRoundingModeRTEFloat64:VkBool32;
+	var shaderRoundingModeRTZFloat16:VkBool32;
+	var shaderRoundingModeRTZFloat32:VkBool32;
+	var shaderRoundingModeRTZFloat64:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDescriptorSetLayoutBindingFlagsCreateInfo")
+extern class VkDescriptorSetLayoutBindingFlagsCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var bindingCount:UInt32;
+	var pBindingFlags:RawConstPointer<VkDescriptorBindingFlags>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceDescriptorIndexingFeatures")
+extern class VkPhysicalDeviceDescriptorIndexingFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var shaderInputAttachmentArrayDynamicIndexing:VkBool32;
+	var shaderUniformTexelBufferArrayDynamicIndexing:VkBool32;
+	var shaderStorageTexelBufferArrayDynamicIndexing:VkBool32;
+	var shaderUniformBufferArrayNonUniformIndexing:VkBool32;
+	var shaderSampledImageArrayNonUniformIndexing:VkBool32;
+	var shaderStorageBufferArrayNonUniformIndexing:VkBool32;
+	var shaderStorageImageArrayNonUniformIndexing:VkBool32;
+	var shaderInputAttachmentArrayNonUniformIndexing:VkBool32;
+	var shaderUniformTexelBufferArrayNonUniformIndexing:VkBool32;
+	var shaderStorageTexelBufferArrayNonUniformIndexing:VkBool32;
+	var descriptorBindingUniformBufferUpdateAfterBind:VkBool32;
+	var descriptorBindingSampledImageUpdateAfterBind:VkBool32;
+	var descriptorBindingStorageImageUpdateAfterBind:VkBool32;
+	var descriptorBindingStorageBufferUpdateAfterBind:VkBool32;
+	var descriptorBindingUniformTexelBufferUpdateAfterBind:VkBool32;
+	var descriptorBindingStorageTexelBufferUpdateAfterBind:VkBool32;
+	var descriptorBindingUpdateUnusedWhilePending:VkBool32;
+	var descriptorBindingPartiallyBound:VkBool32;
+	var descriptorBindingVariableDescriptorCount:VkBool32;
+	var runtimeDescriptorArray:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceDescriptorIndexingProperties")
+extern class VkPhysicalDeviceDescriptorIndexingProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var maxUpdateAfterBindDescriptorsInAllPools:UInt32;
+	var shaderUniformBufferArrayNonUniformIndexingNative:VkBool32;
+	var shaderSampledImageArrayNonUniformIndexingNative:VkBool32;
+	var shaderStorageBufferArrayNonUniformIndexingNative:VkBool32;
+	var shaderStorageImageArrayNonUniformIndexingNative:VkBool32;
+	var shaderInputAttachmentArrayNonUniformIndexingNative:VkBool32;
+	var robustBufferAccessUpdateAfterBind:VkBool32;
+	var quadDivergentImplicitLod:VkBool32;
+	var maxPerStageDescriptorUpdateAfterBindSamplers:UInt32;
+	var maxPerStageDescriptorUpdateAfterBindUniformBuffers:UInt32;
+	var maxPerStageDescriptorUpdateAfterBindStorageBuffers:UInt32;
+	var maxPerStageDescriptorUpdateAfterBindSampledImages:UInt32;
+	var maxPerStageDescriptorUpdateAfterBindStorageImages:UInt32;
+	var maxPerStageDescriptorUpdateAfterBindInputAttachments:UInt32;
+	var maxPerStageUpdateAfterBindResources:UInt32;
+	var maxDescriptorSetUpdateAfterBindSamplers:UInt32;
+	var maxDescriptorSetUpdateAfterBindUniformBuffers:UInt32;
+	var maxDescriptorSetUpdateAfterBindUniformBuffersDynamic:UInt32;
+	var maxDescriptorSetUpdateAfterBindStorageBuffers:UInt32;
+	var maxDescriptorSetUpdateAfterBindStorageBuffersDynamic:UInt32;
+	var maxDescriptorSetUpdateAfterBindSampledImages:UInt32;
+	var maxDescriptorSetUpdateAfterBindStorageImages:UInt32;
+	var maxDescriptorSetUpdateAfterBindInputAttachments:UInt32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDescriptorSetVariableDescriptorCountAllocateInfo")
+extern class VkDescriptorSetVariableDescriptorCountAllocateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var descriptorSetCount:UInt32;
+	var pDescriptorCounts:RawConstPointer<UInt32>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDescriptorSetVariableDescriptorCountLayoutSupport")
+extern class VkDescriptorSetVariableDescriptorCountLayoutSupport {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var maxVariableDescriptorCount:UInt32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceScalarBlockLayoutFeatures")
+extern class VkPhysicalDeviceScalarBlockLayoutFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var scalarBlockLayout:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSamplerReductionModeCreateInfo")
+extern class VkSamplerReductionModeCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var reductionMode:VkSamplerReductionMode;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceSamplerFilterMinmaxProperties")
+extern class VkPhysicalDeviceSamplerFilterMinmaxProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var filterMinmaxSingleComponentFormats:VkBool32;
+	var filterMinmaxImageComponentMapping:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceUniformBufferStandardLayoutFeatures")
+extern class VkPhysicalDeviceUniformBufferStandardLayoutFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var uniformBufferStandardLayout:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures")
+extern class VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var shaderSubgroupExtendedTypes:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkAttachmentDescription2")
+extern class VkAttachmentDescription2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var flags:VkAttachmentDescriptionFlags;
+	var format:VkFormat;
+	var samples:VkSampleCountFlagBits;
+	var loadOp:VkAttachmentLoadOp;
+	var storeOp:VkAttachmentStoreOp;
+	var stencilLoadOp:VkAttachmentLoadOp;
+	var stencilStoreOp:VkAttachmentStoreOp;
+	var initialLayout:VkImageLayout;
+	var finalLayout:VkImageLayout;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkAttachmentReference2")
+extern class VkAttachmentReference2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var attachment:UInt32;
+	var layout:VkImageLayout;
+	var aspectMask:VkImageAspectFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSubpassDescription2")
+extern class VkSubpassDescription2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var flags:VkSubpassDescriptionFlags;
+	var pipelineBindPoint:VkPipelineBindPoint;
+	var viewMask:UInt32;
+	var inputAttachmentCount:UInt32;
+	var pInputAttachments:RawConstPointer<VkAttachmentReference2>;
+	var colorAttachmentCount:UInt32;
+	var pColorAttachments:RawConstPointer<VkAttachmentReference2>;
+	var pResolveAttachments:RawConstPointer<VkAttachmentReference2>;
+	var pDepthStencilAttachment:RawConstPointer<VkAttachmentReference2>;
+	var preserveAttachmentCount:UInt32;
+	var pPreserveAttachments:RawConstPointer<UInt32>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSubpassDependency2")
+extern class VkSubpassDependency2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var srcSubpass:UInt32;
+	var dstSubpass:UInt32;
+	var srcStageMask:VkPipelineStageFlags;
+	var dstStageMask:VkPipelineStageFlags;
+	var srcAccessMask:VkAccessFlags;
+	var dstAccessMask:VkAccessFlags;
+	var dependencyFlags:VkDependencyFlags;
+	var viewOffset:Int;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSubpassBeginInfo")
+extern class VkSubpassBeginInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var contents:VkSubpassContents;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSubpassEndInfo")
+extern class VkSubpassEndInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkRenderPassCreateInfo2")
+extern class VkRenderPassCreateInfo2 {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var flags:VkRenderPassCreateFlags;
+	var attachmentCount:UInt32;
+	var pAttachments:RawConstPointer<VkAttachmentDescription2>;
+	var subpassCount:UInt32;
+	var pSubpasses:RawConstPointer<VkSubpassDescription2>;
+	var dependencyCount:UInt32;
+	var pDependencies:RawConstPointer<VkSubpassDependency2>;
+	var correlatedViewMaskCount:UInt32;
+	var pCorrelatedViewMasks:RawConstPointer<UInt32>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSubpassDescriptionDepthStencilResolve")
+extern class VkSubpassDescriptionDepthStencilResolve {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var depthResolveMode:VkResolveModeFlagBits;
+	var stencilResolveMode:VkResolveModeFlagBits;
+	var pDepthStencilResolveAttachment:RawConstPointer<VkAttachmentReference2>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceDepthStencilResolveProperties")
+extern class VkPhysicalDeviceDepthStencilResolveProperties {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var supportedDepthResolveModes:VkResolveModeFlags;
+	var supportedStencilResolveModes:VkResolveModeFlags;
+	var independentResolveNone:VkBool32;
+	var independentResolve:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkImageStencilUsageCreateInfo")
+extern class VkImageStencilUsageCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var stencilUsage:VkImageUsageFlags;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceImagelessFramebufferFeatures")
+extern class VkPhysicalDeviceImagelessFramebufferFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var imagelessFramebuffer:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkFramebufferAttachmentImageInfo")
+extern class VkFramebufferAttachmentImageInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var flags:VkImageCreateFlags;
+	var usage:VkImageUsageFlags;
+	var width:UInt32;
+	var height:UInt32;
+	var layerCount:UInt32;
+	var viewFormatCount:UInt32;
+	var pViewFormats:RawConstPointer<VkFormat>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkRenderPassAttachmentBeginInfo")
+extern class VkRenderPassAttachmentBeginInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var attachmentCount:UInt32;
+	var pAttachments:RawConstPointer<VkImageView>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkFramebufferAttachmentsCreateInfo")
+extern class VkFramebufferAttachmentsCreateInfo {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawConstPointer<cpp.Void>;
+	var attachmentImageInfoCount:UInt32;
+	var pAttachmentImageInfos:RawConstPointer<VkFramebufferAttachmentImageInfo>;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures")
+extern class VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var separateDepthStencilLayouts:VkBool32;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkAttachmentReferenceStencilLayout")
+extern class VkAttachmentReferenceStencilLayout {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var stencilLayout:VkImageLayout;
+}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkAttachmentDescriptionStencilLayout")
+extern class VkAttachmentDescriptionStencilLayout {
+	@:haxe.warning("-WAll")
+	public function new() {}
+	var sType:VkStructureType;
+	var pNext:RawPointer<cpp.Void>;
+	var stencilInitialLayout:VkImageLayout;
+	var stencilFinalLayout:VkImageLayout;
+}
+
+typedef PFN_vkResetQueryPool = Callable<(device:VkDevice, queryPool:VkQueryPool, firstQuery:UInt32, queryCount:RawPointer<UInt32>) -> Void>;
+typedef PFN_vkGetSemaphoreCounterValue = Callable<(device:VkDevice, semaphore:VkSemaphore, pValue:RawPointer<UInt64>) -> VkResult>;
+typedef PFN_vkWaitSemaphores = Callable<(device:VkDevice, pWaitInfo:RawConstPointer<VkSemaphoreWaitInfo>, timeout:RawPointer<UInt64>) -> VkResult>;
+typedef PFN_vkSignalSemaphore = Callable<(device:VkDevice, pSignalInfo:RawConstPointer<VkSemaphoreSignalInfo>) -> VkResult>;
+typedef PFN_vkGetBufferDeviceAddress = Callable<(device:VkDevice, pInfo:RawConstPointer<VkBufferDeviceAddressInfo>) -> VkDeviceAddress>;
+typedef PFN_vkGetBufferOpaqueCaptureAddress = Callable<(device:VkDevice, pInfo:RawConstPointer<VkBufferDeviceAddressInfo>) -> UInt64>;
+typedef PFN_vkGetDeviceMemoryOpaqueCaptureAddress = Callable<(device:VkDevice, pInfo:RawConstPointer<VkDeviceMemoryOpaqueCaptureAddressInfo>) -> UInt64>;
+
+typedef PFN_vkCmdDrawIndirectCount = Callable<(commandBuffer:VkCommandBuffer, buffer:VkBuffer, offset:VkDeviceSize, countBuffer:VkBuffer,
+		countBufferOffset:VkDeviceSize, maxDrawCount:UInt32, stride:RawPointer<UInt32>) -> Void>;
+
+typedef PFN_vkCmdDrawIndexedIndirectCount = Callable<(commandBuffer:VkCommandBuffer, buffer:VkBuffer, offset:VkDeviceSize, countBuffer:VkBuffer,
+		countBufferOffset:VkDeviceSize, maxDrawCount:UInt32, stride:RawPointer<UInt32>) -> Void>;
+
+typedef PFN_vkCreateRenderPass2 = Callable<(device:VkDevice, pCreateInfo:RawConstPointer<VkRenderPassCreateInfo2>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pRenderPass:RawPointer<VkRenderPass>) -> VkResult>;
+
+typedef PFN_vkCmdBeginRenderPass2 = Callable<(commandBuffer:VkCommandBuffer, pRenderPassBegin:RawConstPointer<VkRenderPassBeginInfo>,
+		pSubpassBeginInfo:RawConstPointer<VkSubpassBeginInfo>) -> Void>;
+
+typedef PFN_vkCmdNextSubpass2 = Callable<(commandBuffer:VkCommandBuffer, pSubpassBeginInfo:RawConstPointer<VkSubpassBeginInfo>,
+		pSubpassEndInfo:RawConstPointer<VkSubpassEndInfo>) -> Void>;
+
+typedef PFN_vkCmdEndRenderPass2 = Callable<(commandBuffer:VkCommandBuffer, pSubpassEndInfo:RawConstPointer<VkSubpassEndInfo>) -> Void>;
