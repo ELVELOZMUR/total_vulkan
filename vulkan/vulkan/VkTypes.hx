@@ -110,9 +110,21 @@ extern class VkDescriptorPool {}
 extern class VkSurfaceKHR {}
 
 @:include("vulkan/vulkan_core.h")
+@:native("VkDescriptorUpdateTemplate")
+extern class VkDescriptorUpdateTemplate {}
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkSamplerYcbcrConversion")
+extern class VkSamplerYcbcrConversion {}
+
+@:include("vulkan/vulkan_core.h")
 @:native("VkDeviceSize")
 typedef VkDeviceSize = UInt64;
 
 @:include("vulkan/vulkan_core.h")
 @:native("VkSampleMask")
 typedef VkSampleMask = UInt32;
+
+@:include("vulkan/vulkan_core.h")
+@:native("VkDeviceAddress")
+typedef VkDeviceAddress = UInt64;

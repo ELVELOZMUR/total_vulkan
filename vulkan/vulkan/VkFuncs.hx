@@ -562,7 +562,7 @@ extern class VkFuncs {
 	public static extern function vkBindImageMemory2(device:VkDevice, bindInfoCount:UInt32, pBindInfos:RawConstPointer<VkBindImageMemoryInfo>):VkResult;
 
 	@:native("vkGetDeviceGroupPeerMemoryFeatures")
-	public static extern function vkGetDeviceGroupPeerMemoryFeatures(device:VkDevice, heapIndex:UInt32, localDeviceIndex_UInt32, remoteDeviceIndex:UInt32,
+	public static extern function vkGetDeviceGroupPeerMemoryFeatures(device:VkDevice, heapIndex:UInt32, localDeviceIndex:UInt32, remoteDeviceIndex:UInt32,
 		pPeerMemoryFeatures:RawPointer<VkPeerMemoryFeatureFlags>):Void;
 
 	@:native("vkCmdSetDeviceMask")
@@ -701,4 +701,59 @@ extern class VkFuncs {
 
 	@:native("vkCmdEndRenderPass2")
 	public static extern function vkCmdEndRenderPass2(commandBuffer:VkCommandBuffer, pSubpassEndInfo:RawConstPointer<VkSubpassEndInfo>):Void;
+
+	// SURFACE
+	@:native("vkDestroySurfaceKHR")
+	public static extern function vkDestroySurfaceKHR(instance:VkInstance, surface:VkSurfaceKHR, pAllocator:RawConstPointer<VkAllocationCallbacks>):Void;
+
+	@:native("vkGetPhysicalDeviceSurfaceSupportKHR")
+	public static extern function vkGetPhysicalDeviceSurfaceSupportKHR(physicalDevice:VkPhysicalDevice, queueFamilyIndex:UInt32, surface:VkSurfaceKHR,
+		pSupported:RawPointer<VkBool32>):VkResult;
+
+	@:native("vkGetPhysicalDeviceSurfaceCapabilitiesKHR")
+	public static extern function vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice:VkPhysicalDevice, surface:VkSurfaceKHR,
+		pSurfaceCapabilities:RawPointer<VkSurfaceCapabilitiesKHR>):VkResult;
+
+	@:native("vkGetPhysicalDeviceSurfaceFormatsKHR")
+	public static extern function vkGetPhysicalDeviceSurfaceFormatsKHR(physicalDevice:VkPhysicalDevice, surface:VkSurfaceKHR,
+		pSurfaceFormatCount:RawPointer<UInt32>, pSurfaceFormats:RawPointer<VkSurfaceFormatKHR>):VkResult;
+
+	@:native("vkGetPhysicalDeviceSurfacePresentModesKHR")
+	public static extern function vkGetPhysicalDeviceSurfacePresentModesKHR(physicalDevice:VkPhysicalDevice, surface:VkSurfaceKHR,
+		pPresentModeCount:RawPointer<UInt32>, pPresentModes:RawPointer<VkPresentModeKHR>):VkResult;
+
+	// SWAPCHAIN
+	@:native("vkCreateSwapchainKHR")
+	public static extern function vkCreateSwapchainKHR(device:VkDevice, pCreateInfo:RawConstPointer<VkSwapchainCreateInfoKHR>,
+		pAllocator:RawConstPointer<VkAllocationCallbacks>, pSwapchain:RawPointer<VkSwapchainKHR>):VkResult;
+
+	@:native("vkDestroySwapchainKHR")
+	public static extern function vkDestroySwapchainKHR(device:VkDevice, swapchain:VkSwapchainKHR, pAllocator:RawConstPointer<VkAllocationCallbacks>):Void;
+
+	@:native("vkGetSwapchainImagesKHR")
+	public static extern function vkGetSwapchainImagesKHR(device:VkDevice, swapchain:VkSwapchainKHR, pSwapchainImageCount:RawPointer<UInt32>,
+		pSwapchainImages:RawPointer<VkImage>):VkResult;
+
+	@:native("vkAcquireNextImageKHR")
+	public static extern function vkAcquireNextImageKHR(device:VkDevice, swapchain:VkSwapchainKHR, timeout:UInt64, semaphore:VkSemaphore, fence:VkFence,
+		pImageIndex:RawPointer<UInt32>):VkResult;
+
+	@:native("vkQueuePresentKHR")
+	public static extern function vkQueuePresentKHR(queue:VkQueue, pPresentInfo:RawConstPointer<VkPresentInfoKHR>):VkResult;
+
+	@:native("vkGetDeviceGroupPresentCapabilitiesKHR")
+	public static extern function vkGetDeviceGroupPresentCapabilitiesKHR(device:VkDevice,
+		pDeviceGroupPresentCapabilities:RawConstPointer<VkDeviceGroupPresentCapabilitiesKHR>):VkResult;
+
+	@:native("vkGetDeviceGroupSurfacePresentModesKHR")
+	public static extern function vkGetDeviceGroupSurfacePresentModesKHR(device:VkDevice, surface:VkSurfaceKHR,
+
+		pModes:RawPointer<VkDeviceGroupPresentModeFlagsKHR>):VkResult;
+	@:native("vkGetPhysicalDevicePresentRectanglesKHR")
+	public static extern function vkGetPhysicalDevicePresentRectanglesKHR(physicalDevice:VkPhysicalDevice, surface:VkSurfaceKHR,
+		pRectCount:RawPointer<UInt32>, pRects:RawPointer<VkRect2D>):VkResult;
+		
+	@:native("vkAcquireNextImage2KHR")
+	public static extern function vkAcquireNextImage2KHR(device:VkDevice, pAcquireInfo:RawConstPointer<VkAcquireNextImageInfoKHR>,
+		pImageIndex:RawPointer<UInt32>):VkResult;
 }
