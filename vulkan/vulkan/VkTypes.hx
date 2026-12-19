@@ -110,6 +110,10 @@ extern class VkDescriptorPool {}
 extern class VkSurfaceKHR {}
 
 @:include("vulkan/vulkan_core.h")
+@:native("VkSwapchainKHR")
+extern class VkSwapchainKHR {}
+
+@:include("vulkan/vulkan_core.h")
 @:native("VkDescriptorUpdateTemplate")
 extern class VkDescriptorUpdateTemplate {}
 
